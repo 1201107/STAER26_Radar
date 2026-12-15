@@ -1,0 +1,47 @@
+
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+from services import DumpData, ADSBdb, ImageData,AircraftHistory
+from api.routes import router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    dump_data = DumpData(refresh_interval=5)
+    adsb = ADSBdb()
+    image_data = ImageData()
+    history = AircraftHistory(max_positions=100)
+
+    app.state.dump_data = dump_data
+    app.state.adsb = adsb
+    app.state.image_data = image_data
+    app.state.history = history
+
+    dump_data.start()
+    print("Aircraft Tracker API started")
+    yield
+    dump_data.stop()
+    print("Aircraft Tracker API stopped")
+
+
+app = FastAPI(
+    title="Aircraft Tracker",
+    description="ADS-B aircraft tracking API",
+    version="1.0.0",
+    lifespan=lifespan
+)
+
+app.include_router(router, prefix="/api")
+
+image_directory = Path("data/images")
+image_directory.mkdir(parents=True, exist_ok=True)
+
+app.mount(
+    "/images",
+    StaticFiles(directory=str(image_directory)),
+    name="images"
+)
