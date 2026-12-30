@@ -2,7 +2,9 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import requests
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from services import DumpData, ADSBdb, ImageData,AircraftHistory
@@ -36,6 +38,13 @@ app = FastAPI(
 )
 
 app.include_router(router, prefix="/api")
+
+@app.exception_handler(requests.RequestException)
+def upstream_error(request, error):
+    return JSONResponse(
+        status_code=502,
+        content={"detail": "External service unavailable"}
+    )
 
 image_directory = Path("data/images")
 image_directory.mkdir(parents=True, exist_ok=True)

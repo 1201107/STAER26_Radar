@@ -33,9 +33,9 @@ export default function App() {
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [history, setHistory] = useState<Record<string, AircraftPosition[]>>({});
 
-  // Connect to the live aircraft WebSocket.
+
   useEffect(() => {
-    const socket = connectAircraft(
+    const disconnect = connectAircraft(
       (snapshot: AircraftSnapshot) => {
         setAircraft(snapshot.aircraft);
         setLastUpdated(snapshot.last_updated);
@@ -44,14 +44,12 @@ export default function App() {
       setConnected
     );
 
-    return () => socket.close();
+    return disconnect;
   }, []);
 
-  // Find the selected aircraft in the latest live data.
   const selectedAircraft =
     aircraft.find((plane) => plane.hex === selectedHex) ?? null;
 
-  // Retrieve additional information only when the selection changes.
   useEffect(() => {
     if (!selectedAircraft) {
       setMetadata(null);
@@ -61,7 +59,6 @@ export default function App() {
       return;
     }
 
-    // Store the aircraft after the null check.
     const aircraftToLoad = selectedAircraft;
     const controller = new AbortController();
 

@@ -4,11 +4,15 @@ import asyncio
 from pathlib import Path
 
 from fastapi import APIRouter, Request, HTTPException, WebSocket
+from fastapi import Path as PathParam
 from fastapi.websockets import WebSocketDisconnect
 from fastapi.responses import FileResponse
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 
 router = APIRouter()
+
+HEX_PATTERN = r"^~?[0-9a-fA-F]{6}$"
+CALLSIGN_PATTERN = r"^[A-Za-z0-9]{2,8}$"
 
 
 @router.get("/")
@@ -27,23 +31,36 @@ async def aircraft_websocket(websocket: WebSocket):
     history = websocket.app.state.history
     last_sent = None
 
+    receiver = asyncio.create_task(websocket.receive())
+
     try:
         while True:
+            if receiver.done():
+                if receiver.result()["type"] == "websocket.disconnect":
+                    break
+                receiver = asyncio.create_task(websocket.receive())
+
             snapshot = dump_data.get_snapshot()
             if snapshot["last_updated"] != last_sent:
                 history.update(snapshot["aircraft"])
                 snapshot["history"] = history.get_all_history()
                 await websocket.send_json(snapshot)
                 last_sent = snapshot["last_updated"]
-            await asyncio.sleep(0.25)
+            await asyncio.wait({receiver}, timeout=0.25)
 
     except WebSocketDisconnect:
+        pass
+    finally:
+        receiver.cancel()
         print("Aircraft WebSocket disconnected")
 
 
 # AIRCRAFT ENRICHMENT
 @router.get("/aircraft/{hex_code}/details")
-def aircraft_details(hex_code: str, request: Request):
+def aircraft_details(
+    request: Request,
+    hex_code: str = PathParam(pattern=HEX_PATTERN)
+):
     adsb = request.app.state.adsb
     metadata = adsb.get_aircraft(hex_code)
     if not metadata:
@@ -63,7 +80,10 @@ def aircraft_details(hex_code: str, request: Request):
 
 # FLIGHT ENRICHMENT
 @router.get("/flights/{callsign}")
-def flight_details(callsign: str, request: Request):
+def flight_details(
+    request: Request,
+    callsign: str = PathParam(pattern=CALLSIGN_PATTERN)
+):
     adsb = request.app.state.adsb
     metadata = adsb.get_flight(callsign)
     if not metadata:
@@ -83,7 +103,10 @@ def flight_details(callsign: str, request: Request):
 
 # AIRCRAFT IMAGE
 @router.get("/aircraft/{hex_code}/image")
-def aircraft_image(hex_code: str, request: Request):
+def aircraft_image(
+    request: Request,
+    hex_code: str = PathParam(pattern=HEX_PATTERN)
+):
     adsb = request.app.state.adsb
     image_data = request.app.state.image_data
     metadata = adsb.get_aircraft(hex_code)
@@ -131,13 +154,13 @@ def healthy_api(request: Request):
         return snapshot
 
     def check_aircraft():
-        return adsb.get_aircraft("AB8C19")
+        return adsb.get_aircraft("AB8C19", use_cache=False)
 
     def check_flight():
-        return adsb.get_flight("DAL109")
+        return adsb.get_flight("DAL109", use_cache=False)
 
     def check_image():
-        metadata = adsb.get_aircraft("AB8C19")
+        metadata = adsb.get_aircraft("AB8C19", use_cache=False)
         if not metadata:
             return None
         aircraft = metadata.get("response", {}).get("aircraft", {})

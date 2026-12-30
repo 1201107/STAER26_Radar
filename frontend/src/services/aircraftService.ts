@@ -7,33 +7,53 @@ import type {
 export function connectAircraft(
   onUpdate: (snapshot: AircraftSnapshot) => void,
   onStatus: (connected: boolean) => void
-) {
+): () => void {
   const protocol =
     window.location.protocol === "https:" ? "wss:" : "ws:";
 
-  const socket = new WebSocket(
-    `${protocol}//${window.location.host}/api/ws/aircraft`
-  );
+  let socket: WebSocket;
+  let retryTimer: number | undefined;
+  let delay = 1000;
+  let stopped = false;
 
-  socket.onopen = () => onStatus(true);
+  function open() {
+    socket = new WebSocket(
+      `${protocol}//${window.location.host}/api/ws/aircraft`
+    );
 
-  socket.onmessage = (event) => {
-    try {
-      const snapshot: AircraftSnapshot = JSON.parse(event.data);
-      onUpdate(snapshot);
-    } catch (error) {
-      console.error("Invalid WebSocket message:", error);
-    }
+    socket.onopen = () => {
+      delay = 1000;
+      onStatus(true);
+    };
+
+    socket.onmessage = (event) => {
+      try {
+        const snapshot: AircraftSnapshot = JSON.parse(event.data);
+        onUpdate(snapshot);
+      } catch (error) {
+        console.error("Invalid WebSocket message:", error);
+      }
+    };
+
+    socket.onclose = () => {
+      if (stopped) return;
+      onStatus(false);
+      retryTimer = window.setTimeout(open, delay);
+      delay = Math.min(delay * 2, 30000);
+    };
+
+    socket.onerror = (error) => {
+      console.error("WebSocket error:", error);
+    };
+  }
+
+  open();
+
+  return () => {
+    stopped = true;
+    window.clearTimeout(retryTimer);
+    socket.close();
   };
-
-  socket.onclose = () => onStatus(false);
-
-  socket.onerror = (error) => {
-    console.error("WebSocket error:", error);
-    onStatus(false);
-  };
-
-  return socket;
 }
 
 export async function getAircraftDetails(

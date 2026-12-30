@@ -2,10 +2,13 @@
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 import threading
+import time
 
 
 class AircraftHistory:
-    def __init__(self, max_positions=100):
+    def __init__(self, max_positions=100, ttl_seconds=600):
+        self.ttl_seconds = ttl_seconds
+        self.last_seen = {}
         self.max_positions = max_positions
         self.positions = defaultdict(
             lambda: deque(maxlen=self.max_positions)
@@ -14,6 +17,8 @@ class AircraftHistory:
 
     def update(self, aircraft_list):
         timestamp = datetime.now(timezone.utc).isoformat()
+
+        now = time.monotonic()
 
         with self._lock:
             for aircraft in aircraft_list:
@@ -34,9 +39,9 @@ class AircraftHistory:
                     "timestamp": timestamp,
                 }
 
+                self.last_seen[hex_code] = now
                 history = self.positions[hex_code]
 
-                # Avoid storing duplicate positions
                 if history:
                     last = history[-1]
 
@@ -44,6 +49,11 @@ class AircraftHistory:
                         continue
 
                 history.append(position)
+
+            for hex_code, seen in list(self.last_seen.items()):
+                if now - seen > self.ttl_seconds:
+                    del self.last_seen[hex_code]
+                    self.positions.pop(hex_code, None)
 
     def get_history(self, hex_code):
         with self._lock:
