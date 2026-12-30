@@ -1,6 +1,6 @@
 
 from collections import defaultdict, deque
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import threading
 import time
 
@@ -16,7 +16,7 @@ class AircraftHistory:
         self._lock = threading.Lock()
 
     def update(self, aircraft_list):
-        timestamp = datetime.now(timezone.utc).isoformat()
+        current_time = datetime.now(timezone.utc)
 
         now = time.monotonic()
 
@@ -36,7 +36,9 @@ class AircraftHistory:
                     "speed": aircraft.get("speed"),
                     "track": aircraft.get("track"),
                     "vert_rate": aircraft.get("vert_rate"),
-                    "timestamp": timestamp,
+                    "timestamp": (current_time - timedelta(
+                        seconds=aircraft.get("seen_pos") or 0
+                    )).isoformat(timespec="microseconds"),
                 }
 
                 self.last_seen[hex_code] = now
@@ -44,6 +46,10 @@ class AircraftHistory:
 
                 if history:
                     last = history[-1]
+
+                    # Never go back in time when the source changes
+                    if position["timestamp"] <= last["timestamp"]:
+                        continue
 
                     if last["lat"] == lat and last["lon"] == lon:
                         continue

@@ -1,3 +1,8 @@
+export interface AirportRef {
+  code: string;
+  name: string;
+}
+
 export interface Aircraft {
   hex: string;
   flight: string | null;
@@ -11,6 +16,18 @@ export interface Aircraft {
   category: string | null;
   seen: number | null;
   seen_pos: number | null;
+  source: "local" | "adsblol" | "both";
+  military?: boolean;
+  airline: string | null;
+  country: string | null;
+  origin: AirportRef | null;
+  destination: AirportRef | null;
+  looked_up: boolean;
+}
+
+export interface Pin {
+  lat: number;
+  lon: number;
 }
 
 export interface AircraftPosition {
@@ -28,6 +45,7 @@ export interface AircraftSnapshot {
   history: Record<string, AircraftPosition[]>;
   last_updated: string | null;
   last_error: string | null;
+  external_error: string | null;
 }
 
 export interface AircraftMetadata {

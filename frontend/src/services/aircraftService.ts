@@ -2,12 +2,13 @@ import type {
   AircraftSnapshot,
   AircraftMetadata,
   FlightRoute,
+  Pin,
 } from "../types/aircraft";
 
 export function connectAircraft(
   onUpdate: (snapshot: AircraftSnapshot) => void,
   onStatus: (connected: boolean) => void
-): () => void {
+) {
   const protocol =
     window.location.protocol === "https:" ? "wss:" : "ws:";
 
@@ -15,6 +16,15 @@ export function connectAircraft(
   let retryTimer: number | undefined;
   let delay = 1000;
   let stopped = false;
+  let pin: Pin | null = null;
+
+  function sendPin() {
+    if (socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify(
+        { type: "pin", lat: pin?.lat ?? null, lon: pin?.lon ?? null }
+      ));
+    }
+  }
 
   function open() {
     socket = new WebSocket(
@@ -24,6 +34,7 @@ export function connectAircraft(
     socket.onopen = () => {
       delay = 1000;
       onStatus(true);
+      sendPin(); // also after a reconnection
     };
 
     socket.onmessage = (event) => {
@@ -49,10 +60,16 @@ export function connectAircraft(
 
   open();
 
-  return () => {
-    stopped = true;
-    window.clearTimeout(retryTimer);
-    socket.close();
+  return {
+    setPin(next: Pin | null) {
+      pin = next;
+      sendPin();
+    },
+    close() {
+      stopped = true;
+      window.clearTimeout(retryTimer);
+      socket.close();
+    },
   };
 }
 

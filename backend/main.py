@@ -7,7 +7,10 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from services import DumpData, ADSBdb, ImageData,AircraftHistory
+from services import (
+    DumpData, ADSBdb, ImageData, AircraftHistory, ExternalADSB,
+    Enricher
+)
 from api.routes import router
 
 
@@ -22,11 +25,16 @@ async def lifespan(app: FastAPI):
     app.state.adsb = adsb
     app.state.image_data = image_data
     app.state.history = history
+    app.state.external = ExternalADSB()
+    enricher = Enricher()
+    app.state.enricher = enricher
 
     dump_data.start()
+    enricher.start()
     print("Aircraft Tracker API started")
     yield
     dump_data.stop()
+    enricher.stop()
     print("Aircraft Tracker API stopped")
 
 

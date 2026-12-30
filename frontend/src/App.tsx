@@ -1,9 +1,11 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import AircraftMap from "./components/AircraftMap";
 import AircraftList from "./components/AircraftList";
 import AircraftDetails from "./components/AircraftDetails";
+import AircraftFilters from "./components/AircraftFilters";
+import { NO_FILTERS, applyFilters } from "./services/filters";
 
 import type {
   Aircraft,
@@ -11,6 +13,7 @@ import type {
   AircraftPosition,
   AircraftSnapshot,
   FlightRoute,
+  Pin,
 } from "./types/aircraft";
 
 import {
@@ -33,19 +36,32 @@ export default function App() {
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [history, setHistory] = useState<Record<string, AircraftPosition[]>>({});
 
+  const [externalError, setExternalError] = useState<string | null>(null);
+  const connection = useRef<ReturnType<typeof connectAircraft> | null>(null);
+  const [pin, setPin] = useState<Pin | null>(null);
 
   useEffect(() => {
-    const disconnect = connectAircraft(
+    connection.current?.setPin(pin);
+  }, [pin]);
+
+  useEffect(() => {
+    const live = connectAircraft(
       (snapshot: AircraftSnapshot) => {
         setAircraft(snapshot.aircraft);
         setLastUpdated(snapshot.last_updated);
         setHistory(snapshot.history ?? {});
+        setExternalError(snapshot.external_error);
       },
       setConnected
     );
 
-    return disconnect;
+    connection.current = live;
+
+    return live.close;
   }, []);
+
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const visible = applyFilters(aircraft, filters);
 
   const selectedAircraft =
     aircraft.find((plane) => plane.hex === selectedHex) ?? null;
@@ -121,11 +137,22 @@ export default function App() {
         <aside className="sidebar">
           <div className="panel-heading">
             <h2>Aircraft</h2>
-            <span>{aircraft.length} detected</span>
+            <span>
+              {visible.length !== aircraft.length && `${visible.length} shown of `}
+              {aircraft.length} detected ·{" "}
+              {aircraft.filter((plane) => plane.source !== "adsblol").length} local ·{" "}
+              {aircraft.filter((plane) => plane.source === "both").length} in both
+            </span>
           </div>
 
-          <AircraftList
+          <AircraftFilters
             aircraft={aircraft}
+            filters={filters}
+            onChange={setFilters}
+          />
+
+          <AircraftList
+            aircraft={visible}
             selectedHex={selectedHex}
             onSelect={setSelectedHex}
           />
@@ -138,15 +165,18 @@ export default function App() {
               {lastUpdated
                 ? `Updated ${new Date(lastUpdated).toLocaleTimeString()}`
                 : "Waiting for data..."}
+              {externalError && ` · ${externalError}`}
             </span>
           </div>
 
           <AircraftMap
-            aircraft={aircraft}
+            aircraft={visible}
             history={history}
             selectedHex={selectedHex}
             onSelect={setSelectedHex}
             flightRoute={flight}
+            pin={pin}
+            onPinChange={setPin}
           />
         </section>
 

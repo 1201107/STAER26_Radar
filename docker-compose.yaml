@@ -8,6 +8,10 @@ services:
     ports:
       - "8000:8000"
     environment:
+      ADSBLOL_API_KEY: ${ADSBLOL_API_KEY:-}
+      ADSBLOL_INTERVAL: ${ADSBLOL_INTERVAL:-10}
+      ADSBLOL_ENABLED: ${ADSBLOL_ENABLED:-true}
+      ADSBDB_INTERVAL: ${ADSBDB_INTERVAL:-0.5}
       DUMP1090_URL: ${DUMP1090_URL:-https://ads-b.jcboliveira.xyz/dump1090/data}
     volumes:
       - ./backend/data:/app/data

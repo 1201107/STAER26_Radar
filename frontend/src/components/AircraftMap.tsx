@@ -1,5 +1,5 @@
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { divIcon } from "leaflet";
 import {
   MapContainer,
@@ -7,13 +7,50 @@ import {
   Marker,
   Polyline,
   Popup,
+  useMapEvents,
+  Circle,
 } from "react-leaflet";
 
 import type {
   Aircraft,
   AircraftPosition,
   FlightRoute,
+  Pin,
 } from "../types/aircraft";
+
+// Radius that adsb.lol covers around the pin (250 nautical miles)
+const PIN_RADIUS_METERS = 250 * 1852;
+
+const pinIcon = divIcon({
+  className: "pin-icon-wrapper",
+  html: `<div style="font-size: 30px; line-height: 30px;">📍</div>`,
+  iconSize: [30, 30],
+  iconAnchor: [15, 28],
+});
+
+// While placing a pin, the next click on the map sets it
+function PinPlacer({
+  active,
+  onPlace,
+}: {
+  active: boolean;
+  onPlace: (pin: Pin) => void;
+}) {
+  const map = useMapEvents({
+    click(event) {
+      if (!active) return;
+      // Leaflet goes past 180 when dragged around the world
+      const { lat, lng } = event.latlng.wrap();
+      onPlace({ lat, lon: lng });
+    },
+  });
+
+  useEffect(() => {
+    map.getContainer().style.cursor = active ? "crosshair" : "";
+  }, [map, active]);
+
+  return null;
+}
 
 // Color based on vertical rate
 function getAircraftColor(vertRate: number | null): string {
@@ -57,12 +94,19 @@ function AirportPopup({
   );
 }
 
+// Icons are reused: a new one on every update would redraw the marker
+const iconCache = new Map<string, ReturnType<typeof divIcon>>();
+
 // Create plane icon rotated according to its track
 function createAircraftIcon(aircraft: Aircraft) {
   const color = getAircraftColor(aircraft.vert_rate);
-  const rotation = aircraft.track ?? 0;
+  const rotation = Math.round(aircraft.track ?? 0) % 360;
 
-  return divIcon({
+  const key = `${color}-${rotation}`;
+  const cached = iconCache.get(key);
+  if (cached) return cached;
+
+  const icon = divIcon({
     className: "aircraft-icon-wrapper",
     html: `
       <div style="
@@ -89,6 +133,9 @@ function createAircraftIcon(aircraft: Aircraft) {
     iconSize: [36, 36],
     iconAnchor: [18, 18],
   });
+
+  iconCache.set(key, icon);
+  return icon;
 }
 
 // Create airport icon
@@ -151,6 +198,8 @@ interface AircraftMapProps {
   selectedHex: string | null;
   onSelect: (hex: string) => void;
   flightRoute: FlightRoute | null;
+  pin: Pin | null;
+  onPinChange: (pin: Pin | null) => void;
 }
 
 export default function AircraftMap({
@@ -159,7 +208,10 @@ export default function AircraftMap({
   selectedHex,
   onSelect,
   flightRoute,
+  pin,
+  onPinChange,
 }: AircraftMapProps) {
+  const [placingPin, setPlacingPin] = useState(false);
   const [showTrails, setShowTrails] = useState(true);
   const [trailColor, setTrailColor] = useState("#38bdf8");
 
@@ -198,6 +250,22 @@ export default function AircraftMap({
 
       {/* Map controls */}
       <div className="map-controls">
+        <button type="button" onClick={() => setPlacingPin(!placingPin)}>
+          {placingPin ? "Click the map… (cancel)" : pin ? "Move adsb.lol pin" : "Add adsb.lol pin"}
+        </button>
+
+        {pin && (
+          <button
+            type="button"
+            onClick={() => {
+              setPlacingPin(false);
+              onPinChange(null);
+            }}
+          >
+            Remove pin
+          </button>
+        )}
+
         <label>
           <input
             type="checkbox"
@@ -223,9 +291,29 @@ export default function AircraftMap({
         style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
-          attribution="&copy; OpenStreetMap"
+          attribution="&copy; OpenStreetMap | adsb.lol (ODbL)"
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+
+        <PinPlacer
+          active={placingPin}
+          onPlace={(next) => {
+            onPinChange(next);
+            setPlacingPin(false);
+          }}
+        />
+
+        {pin && (
+          <>
+            <Marker position={[pin.lat, pin.lon]} icon={pinIcon} />
+            <Circle
+              center={[pin.lat, pin.lon]}
+              radius={PIN_RADIUS_METERS}
+              interactive={false}
+              pathOptions={{ color: "#f59e0b", weight: 1, fillOpacity: 0.04 }}
+            />
+          </>
+        )}
 
         {/* Origin airport */}
         {originPosition && (

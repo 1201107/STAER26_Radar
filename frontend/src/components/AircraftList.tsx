@@ -23,7 +23,10 @@ export default function AircraftList({
         >
           <div>
             <strong>{plane.flight?.trim() || plane.hex}</strong>
-            <span>{plane.hex.toUpperCase()}</span>
+            <span>
+              {plane.hex.toUpperCase()} ·{" "}
+              {{ local: "Local", adsblol: "adsb.lol", both: "Local + adsb.lol" }[plane.source]}
+            </span>
           </div>
 
           <div className="aircraft-item-data">
