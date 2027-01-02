@@ -73,7 +73,7 @@ As imagens ficam na pasta [`photos/`](photos/).
 
 **Alerta de emergência**
 
-![Alerta de emergência](photos/alertas.png)
+![Alerta de emergência](photos/alertas-mock.png)
 
 ### Ficha técnica
 
@@ -178,7 +178,7 @@ No Docker Compose, o nginx do frontend reencaminha `/api` (incluindo o WebSocket
 | Aviation Weather Center | METAR e TAF | `https://aviationweather.gov/api/data/metar` e `/taf` | Na página de aeroporto, cache de 5 min |
 | OpenStreetMap | Mapa de fundo | `https://{s}.tile.openstreetmap.org` | Pelo browser |
 
-As especificações das aeronaves e dos motores estão em ficheiros JSON no repositório e não são pedidas a nenhuma API. Vêm sobretudo da Wikipedia em inglês e das fichas de certificação da EASA. Os valores marcados com `*` não foram confirmados. Os valores de `performance.json` não têm essa marca, por isso devem ser vistos como indicativos.
+As especificações das aeronaves e dos motores estão em ficheiros JSON no repositório e não são pedidas a nenhuma API. Vêm da Wikipedia em inglês, de páginas dos fabricantes e das fichas de certificação da EASA. Os valores marcados com `*` não foram confirmados;
 
 ## Dados em JSON
 

@@ -8,7 +8,6 @@
 
 - `*` indica um valor que não foi confirmado numa fonte.
 - `(EASA)` indica um limite retirado da ficha de certificação da EASA.
-- Carga paga e distâncias de descolagem e aterragem, e os restantes valores de `performance.json`, **não têm marca de confirmação**.
 - Sistemas e materiais: 64 de 110 entradas vêm de conhecimento geral, sem confirmação.
 - Andares dos motores: 15 de 31 sem confirmação.
 
@@ -19,37 +18,37 @@
 | A319 | Airbus A319 | Airbus A320 family | sim | 0 |
 | A320 | Airbus A320 | Airbus A320 family | sim | 0 |
 | A321 | Airbus A321 | Airbus A320 family | sim | 0 |
-| A20N | Airbus A320neo | Airbus A320 family | sim | 8 |
-| A21N | Airbus A321neo | Airbus A320 family | sim | 6 |
-| B737 | Boeing 737-700 | Boeing 737 Next Generation | sim | 2 |
-| B738 | Boeing 737-800 | Boeing 737 Next Generation | sim | 2 |
-| B739 | Boeing 737-900ER | Boeing 737 Next Generation | sim | 2 |
-| B38M | Boeing 737 MAX 8 | Boeing 737 MAX | sim | 2 |
-| B39M | Boeing 737 MAX 9 | Boeing 737 MAX | sim | 4 |
+| A20N | Airbus A320neo | Airbus A320 family | sim | 1 |
+| A21N | Airbus A321neo | Airbus A320 family | sim | 0 |
+| B737 | Boeing 737-700 | Boeing 737 Next Generation | sim | 3 |
+| B738 | Boeing 737-800 | Boeing 737 Next Generation | sim | 3 |
+| B739 | Boeing 737-900ER | Boeing 737 Next Generation | sim | 3 |
+| B38M | Boeing 737 MAX 8 | Boeing 737 MAX | sim | 0 |
+| B39M | Boeing 737 MAX 9 | Boeing 737 MAX | sim | 0 |
 | A332 | Airbus A330-200 | Airbus A330 | sim | 0 |
 | A333 | Airbus A330-300 | Airbus A330 | sim | 0 |
-| A339 | Airbus A330-900 | Airbus A330 | sim | 6 |
-| A359 | Airbus A350-900 | Airbus A350 | sim | 1 |
-| A35K | Airbus A350-1000 | Airbus A350 | sim | 1 |
+| A339 | Airbus A330-900 | Airbus A330 | sim | 2 |
+| A359 | Airbus A350-900 | Airbus A350 | sim | 0 |
+| A35K | Airbus A350-1000 | Airbus A350 | sim | 0 |
 | A388 | Airbus A380-800 | Airbus A380 | sim | 1 |
-| B788 | Boeing 787-8 | Boeing 787 Dreamliner | sim | 4 |
+| B788 | Boeing 787-8 | Boeing 787 Dreamliner | sim | 2 |
 | B789 | Boeing 787-9 | Boeing 787 Dreamliner | sim | 1 |
-| B78X | Boeing 787-10 | Boeing 787 Dreamliner | sim | 4 |
-| B772 | Boeing 777-200ER | Boeing 777 | não | 1 |
-| B77W | Boeing 777-300ER | Boeing 777 | sim | 1 |
-| B744 | Boeing 747-400 | Boeing 747 | sim | 1 |
+| B78X | Boeing 787-10 | Boeing 787 Dreamliner | sim | 1 |
+| B772 | Boeing 777-200ER | Boeing 777 | não | 0 |
+| B77W | Boeing 777-300ER | Boeing 777 | sim | 0 |
+| B744 | Boeing 747-400 | Boeing 747 | sim | 0 |
 | B748 | Boeing 747-8 | Boeing 747 | sim | 1 |
-| B752 | Boeing 757-200 | Boeing 757 | sim | 1 |
-| B763 | Boeing 767-300ER | Boeing 767 | sim | 2 |
-| E190 | Embraer E190 | Embraer E-Jet | sim | 1 |
-| E195 | Embraer E195 | Embraer E-Jet | sim | 1 |
-| E290 | Embraer E190-E2 | Embraer E-Jet E2 | sim | 1 |
-| E295 | Embraer E195-E2 | Embraer E-Jet E2 | sim | 2 |
-| AT76 | ATR 72-600 | ATR 72 | não | 2 |
-| DH8D | Dash 8 Q400 | De Havilland Canada Dash 8 Q400 | sim | 1 |
+| B752 | Boeing 757-200 | Boeing 757 | sim | 0 |
+| B763 | Boeing 767-300ER | Boeing 767 | sim | 0 |
+| E190 | Embraer E190 | Embraer E-Jet | sim | 0 |
+| E195 | Embraer E195 | Embraer E-Jet | sim | 0 |
+| E290 | Embraer E190-E2 | Embraer E-Jet E2 | sim | 0 |
+| E295 | Embraer E195-E2 | Embraer E-Jet E2 | sim | 1 |
+| AT76 | ATR 72-600 | ATR 72 | não | 1 |
+| DH8D | Dash 8 Q400 | De Havilland Canada Dash 8 Q400 | sim | 0 |
 | CRJ9 | Bombardier CRJ900 | Bombardier CRJ900 | não | 0 |
-| BCS1 | Airbus A220-100 | Airbus A220 | sim | 0 |
-| BCS3 | Airbus A220-300 | Airbus A220 | sim | 0 |
+| BCS1 | Airbus A220-100 | Airbus A220 | sim | 1 |
+| BCS3 | Airbus A220-300 | Airbus A220 | sim | 1 |
 
 ## Boeing 747
 
@@ -68,7 +67,7 @@ Modelos: B744, B748. Fonte: <https://en.wikipedia.org/wiki/747-400>
 | Envergadura | 64.44 m |
 | Altura | 19.41 m |
 | Área da asa | 525 m² |
-| Largura da fuselagem | 6.5 m \* |
+| Largura da fuselagem | 6.5 m |
 | Peso máximo à descolagem | 396.9 t |
 | Lugares | 416 typical |
 | Cruzeiro | Mach 0.855 |
@@ -76,9 +75,10 @@ Modelos: B744, B748. Fonte: <https://en.wikipedia.org/wiki/747-400>
 | Primeiro voo | 1988 |
 | Altitude máxima | 45100 ft (EASA) |
 | Velocidade máxima | Mach 0.92 (EASA) |
-| Combustível | 204,360 L |
+| Combustível | 216,840 L |
 | Limite certificado de passageiros | 660 (EASA) |
-| Distância de descolagem | 3300 m |
+| Distância de descolagem | 2955 m |
+| Distância de aterragem | 2175 m |
 
 Motores: Pratt & Whitney PW4000-94, General Electric CF6-80C2, Rolls-Royce RB211-524G/H.
 
@@ -100,7 +100,9 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7250/en>
 | Primeiro voo | 2011 |
 | Altitude máxima | 43100 ft (EASA) |
 | Velocidade máxima | Mach 0.9 (EASA) |
+| Combustível | 238,610 L |
 | Limite certificado de passageiros | 605 (EASA) |
+| Carga paga máxima | 76.1 t |
 
 Motores: General Electric GEnx-2B.
 
@@ -141,7 +143,7 @@ Modelos: B752. Fonte: <https://en.wikipedia.org/wiki/B-757>
 | Envergadura | 38 m |
 | Altura | 13.6 m |
 | Área da asa | 185.25 m² |
-| Largura da fuselagem | 3.76 m \* |
+| Largura da fuselagem | 3.76 m |
 | Peso máximo à descolagem | 115.7 t |
 | Lugares | 200 typical, 239 max |
 | Cruzeiro | Mach 0.80 |
@@ -193,10 +195,10 @@ Modelos: B763. Fonte: <https://en.wikipedia.org/wiki/B767>
 | Envergadura | 47.57 m |
 | Altura | 16.03 m |
 | Área da asa | 283.3 m² |
-| Largura da fuselagem | 5.03 m \* |
+| Largura da fuselagem | 5.03 m |
 | Peso máximo à descolagem | 186.9 t |
 | Lugares | 218 typical |
-| Cruzeiro | Mach 0.80 \* |
+| Cruzeiro | Mach 0.80 |
 | Alcance | 11070 km |
 | Primeiro voo | 1986 |
 | Altitude máxima | 43100 ft (EASA) |
@@ -242,7 +244,7 @@ Modelos: B772, B77W. Fonte: <https://en.wikipedia.org/wiki/777-200>
 |---|---|
 | Comprimento | 63.73 m |
 | Envergadura | 60.93 m |
-| Altura | 18.5 m \* |
+| Altura | 18.5 m |
 | Área da asa | 427.8 m² |
 | Largura da fuselagem | 6.2 m |
 | Peso máximo à descolagem | 297.6 t |
@@ -261,7 +263,7 @@ Motores: General Electric GE90-94B, Pratt & Whitney PW4000-112, Rolls-Royce Tren
 |---|---|
 | Comprimento | 73.86 m |
 | Envergadura | 64.8 m |
-| Altura | 18.5 m \* |
+| Altura | 18.5 m |
 | Área da asa | 436.8 m² |
 | Largura da fuselagem | 6.2 m |
 | Peso máximo à descolagem | 351.5 t |
@@ -311,10 +313,10 @@ Modelos: B788, B789, B78X. Fonte: <https://en.wikipedia.org/wiki/B787>
 | Característica | Valor |
 |---|---|
 | Comprimento | 57 m |
-| Envergadura | 60.12 m \* |
+| Envergadura | 60.12 m |
 | Altura | 16.92 m \* |
 | Área da asa | 377 m² \* |
-| Largura da fuselagem | 5.77 m \* |
+| Largura da fuselagem | 5.77 m |
 | Peso máximo à descolagem | 227.9 t |
 | Lugares | 248 typical |
 | Cruzeiro | Mach 0.85 |
@@ -361,10 +363,10 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7302/en>
 | Característica | Valor |
 |---|---|
 | Comprimento | 68 m |
-| Envergadura | 60.12 m \* |
-| Altura | 17.02 m \* |
+| Envergadura | 60.12 m |
+| Altura | 17.02 m |
 | Área da asa | 377 m² \* |
-| Largura da fuselagem | 5.77 m \* |
+| Largura da fuselagem | 5.77 m |
 | Peso máximo à descolagem | 260.4 t |
 | Lugares | 336 typical |
 | Cruzeiro | Mach 0.85 |
@@ -490,16 +492,16 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/16507/en>
 
 | Característica | Valor |
 |---|---|
-| Comprimento | 37.57 m \* |
-| Envergadura | 35.8 m \* |
-| Altura | 11.76 m \* |
+| Comprimento | 37.57 m |
+| Envergadura | 35.8 m |
+| Altura | 11.76 m |
 | Área da asa | 124 m² \* |
 | Largura da fuselagem | 3.95 m |
-| Peso máximo à descolagem | 79 t \* |
-| Lugares | 150 to 194 \* |
+| Peso máximo à descolagem | 79 t |
+| Lugares | 150 to 194 |
 | Cruzeiro | Mach 0.78 |
-| Alcance | 6300 km \* |
-| Primeiro voo | 2014 \* |
+| Alcance | 6300 km |
+| Primeiro voo | 2014 |
 | Altitude máxima | 39100 ft (EASA) |
 | Velocidade máxima | Mach 0.82 (EASA) |
 | Combustível | 23,725 L (up to 30,001 L with extra tanks) (EASA) |
@@ -514,15 +516,15 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/16507/en>
 | Característica | Valor |
 |---|---|
 | Comprimento | 44.51 m |
-| Envergadura | 35.8 m \* |
-| Altura | 11.76 m \* |
+| Envergadura | 35.8 m |
+| Altura | 11.76 m |
 | Área da asa | 128 m² |
 | Largura da fuselagem | 3.95 m |
-| Peso máximo à descolagem | 97 t \* |
-| Lugares | 180 to 244 \* |
+| Peso máximo à descolagem | 97 t |
+| Lugares | 180 to 244 |
 | Cruzeiro | Mach 0.78 |
-| Alcance | 7400 km \* |
-| Primeiro voo | 2016 \* |
+| Alcance | 7400 km |
+| Primeiro voo | 2016 |
 | Altitude máxima | 39100 ft (EASA) |
 | Velocidade máxima | Mach 0.82 (EASA) |
 | Combustível | 23,580 L (three tanks) (EASA) |
@@ -580,7 +582,7 @@ Modelos: B737, B738, B739. Fonte: <https://en.wikipedia.org/wiki/B738>
 | Combustível | 26,024 L (EASA) |
 | Limite certificado de passageiros | 149 (EASA) |
 | Distância de descolagem | 2042 m |
-| Distância de aterragem | 1600 m |
+| Distância de aterragem | 1600 m \* |
 
 Motores: CFM56-7B.
 
@@ -605,7 +607,7 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7297/en>
 | Combustível | 26,024 L (EASA) |
 | Limite certificado de passageiros | 189 (EASA) |
 | Distância de descolagem | 2316 m |
-| Distância de aterragem | 1600 m |
+| Distância de aterragem | 1600 m \* |
 
 Motores: CFM56-7B.
 
@@ -630,7 +632,7 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7297/en>
 | Combustível | 29,666 L |
 | Limite certificado de passageiros | 220 (EASA) |
 | Distância de descolagem | 3000 m |
-| Distância de aterragem | 1600 m |
+| Distância de aterragem | 1600 m \* |
 
 Motores: CFM56-7B.
 
@@ -671,12 +673,12 @@ Modelos: B38M, B39M. Fonte: <https://en.wikipedia.org/wiki/B38M>
 |---|---|
 | Comprimento | 39.47 m |
 | Envergadura | 35.92 m |
-| Altura | 12.45 m |
-| Área da asa | 127 m² \* |
+| Altura | 12.3 m |
+| Área da asa | 127 m² |
 | Largura da fuselagem | 3.76 m |
 | Peso máximo à descolagem | 82.6 t |
 | Lugares | 178 typical, 210 max |
-| Cruzeiro | Mach 0.79 \* |
+| Cruzeiro | Mach 0.79 |
 | Alcance | 6500 km |
 | Primeiro voo | 2016 |
 | Altitude máxima | 41000 ft (EASA) |
@@ -694,13 +696,13 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7297/en>
 | Característica | Valor |
 |---|---|
 | Comprimento | 42.16 m |
-| Envergadura | 35.92 m \* |
-| Altura | 12.45 m \* |
-| Área da asa | 127 m² \* |
+| Envergadura | 35.92 m |
+| Altura | 12.3 m |
+| Área da asa | 127 m² |
 | Largura da fuselagem | 3.76 m |
 | Peso máximo à descolagem | 88.3 t |
 | Lugares | 193 typical, 220 max |
-| Cruzeiro | Mach 0.79 \* |
+| Cruzeiro | Mach 0.79 |
 | Alcance | 6100 km |
 | Primeiro voo | 2017 |
 | Altitude máxima | 41000 ft (EASA) |
@@ -796,15 +798,15 @@ Ficha de certificação: <https://www.easa.europa.eu/sites/default/files/dfu/A33
 
 | Característica | Valor |
 |---|---|
-| Comprimento | 63.66 m \* |
-| Envergadura | 64 m \* |
-| Altura | 16.79 m \* |
+| Comprimento | 63.66 m |
+| Envergadura | 64 m |
+| Altura | 16.79 m |
 | Área da asa | 374 m² \* |
 | Largura da fuselagem | 5.64 m |
-| Peso máximo à descolagem | 251 t \* |
+| Peso máximo à descolagem | 251 t |
 | Lugares | 287 typical |
 | Cruzeiro | Mach 0.82 \* |
-| Alcance | 13610 km |
+| Alcance | 13334 km |
 | Primeiro voo | 2017 |
 | Altitude máxima | 41450 ft (EASA) |
 | Velocidade máxima | Mach 0.86 |
@@ -849,9 +851,9 @@ Modelos: A359, A35K. Fonte: <https://en.wikipedia.org/wiki/A350>
 |---|---|
 | Comprimento | 66.8 m |
 | Envergadura | 64.75 m |
-| Altura | 17.05 m \* |
+| Altura | 17.05 m |
 | Área da asa | 442 m² |
-| Largura da fuselagem | 5.97 m |
+| Largura da fuselagem | 5.96 m |
 | Peso máximo à descolagem | 283 t |
 | Lugares | 325 typical, 440 max |
 | Cruzeiro | Mach 0.85 |
@@ -872,9 +874,9 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/17736/en>
 |---|---|
 | Comprimento | 73.79 m |
 | Envergadura | 64.75 m |
-| Altura | 17.08 m \* |
+| Altura | 17.08 m |
 | Área da asa | 464.3 m² |
-| Largura da fuselagem | 5.97 m |
+| Largura da fuselagem | 5.96 m |
 | Peso máximo à descolagem | 322 t |
 | Lugares | 369 typical, 480 max |
 | Cruzeiro | Mach 0.85 |
@@ -977,7 +979,7 @@ Modelos: E190, E195. Fonte: <https://en.wikipedia.org/wiki/E190>
 | Envergadura | 28.73 m |
 | Altura | 10.57 m |
 | Área da asa | 92.5 m² |
-| Largura da fuselagem | 3.01 m \* |
+| Largura da fuselagem | 3.01 m |
 | Peso máximo à descolagem | 51.8 t |
 | Lugares | 96 typical, 114 max |
 | Cruzeiro | Mach 0.78 |
@@ -989,6 +991,7 @@ Modelos: E190, E195. Fonte: <https://en.wikipedia.org/wiki/E190>
 | Limite certificado de passageiros | 114 (EASA) |
 | Carga paga máxima | 13.1 t |
 | Distância de descolagem | 2100 m |
+| Distância de aterragem | 1244 m |
 
 Motores: General Electric CF34-10E.
 
@@ -1002,7 +1005,7 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7382/en>
 | Envergadura | 28.73 m |
 | Altura | 10.54 m |
 | Área da asa | 92.5 m² |
-| Largura da fuselagem | 3.01 m \* |
+| Largura da fuselagem | 3.01 m |
 | Peso máximo à descolagem | 52.3 t |
 | Lugares | 100 typical, 124 max |
 | Cruzeiro | Mach 0.78 |
@@ -1014,6 +1017,7 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7382/en>
 | Limite certificado de passageiros | 124 (EASA) |
 | Carga paga máxima | 13.9 t |
 | Distância de descolagem | 2179 m |
+| Distância de aterragem | 1275 m |
 
 Motores: General Electric CF34-10E.
 
@@ -1054,14 +1058,18 @@ Modelos: E290, E295. Fonte: <https://en.wikipedia.org/wiki/E190-E2>
 | Envergadura | 33.72 m |
 | Altura | 10.96 m |
 | Área da asa | 103 m² |
-| Largura da fuselagem | 3.01 m \* |
+| Largura da fuselagem | 3.01 m |
 | Peso máximo à descolagem | 56.4 t |
 | Lugares | up to 114 |
 | Cruzeiro | Mach 0.78 |
 | Alcance | 5460 km |
 | Primeiro voo | 2016 |
 | Altitude máxima | 41000 ft (EASA) |
+| Velocidade máxima | Mach 0.82 |
 | Limite certificado de passageiros | 114 (EASA) |
+| Carga paga máxima | 13.5 t |
+| Distância de descolagem | 1615 m |
+| Distância de aterragem | 1215 m |
 
 Motores: Pratt & Whitney PW1900G.
 
@@ -1075,14 +1083,18 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/7382/en>
 | Envergadura | 35.12 m |
 | Altura | 10.91 m |
 | Área da asa | 103 m² \* |
-| Largura da fuselagem | 3.01 m \* |
+| Largura da fuselagem | 3.01 m |
 | Peso máximo à descolagem | 62.5 t |
 | Lugares | up to 146 |
 | Cruzeiro | Mach 0.78 |
 | Alcance | 5600 km |
 | Primeiro voo | 2017 |
 | Altitude máxima | 41000 ft (EASA) |
+| Velocidade máxima | Mach 0.82 |
 | Limite certificado de passageiros | 146 (EASA) |
+| Carga paga máxima | 16.15 t |
+| Distância de descolagem | 1840 m |
+| Distância de aterragem | 1290 m |
 
 Motores: Pratt & Whitney PW1900G.
 
@@ -1125,7 +1137,7 @@ Modelos: AT76. Fonte: <https://en.wikipedia.org/wiki/ATR72>
 | Largura da fuselagem | 2.87 m \* |
 | Peso máximo à descolagem | 23 t |
 | Lugares | 72 typical, 78 max |
-| Cruzeiro | About 510 km/h \* |
+| Cruzeiro | About 510 km/h |
 | Alcance | 1404 km |
 | Primeiro voo | 2009 |
 | Altitude máxima | 25000 ft |
@@ -1176,12 +1188,13 @@ Modelos: DH8D. Fonte: <https://en.wikipedia.org/wiki/Dash_8>
 | Lugares | 82 typical, 90 max |
 | Cruzeiro | About 660 km/h |
 | Alcance | 2040 km |
-| Primeiro voo | 1998 \* |
+| Primeiro voo | 1998 |
 | Altitude máxima | 25000 ft (EASA) |
 | Combustível | 6,526 L (EASA) |
 | Limite certificado de passageiros | 90 (EASA) |
 | Carga paga máxima | 8.5 t |
 | Distância de descolagem | 1425 m |
+| Distância de aterragem | 1289 m |
 
 Motores: Pratt & Whitney Canada PW150A.
 
@@ -1231,6 +1244,7 @@ Modelos: CRJ9. Fonte: <https://en.wikipedia.org/wiki/CRJ9>
 | Combustível | 8.9 t |
 | Carga paga máxima | 10.2 t |
 | Distância de descolagem | 1770 m |
+| Distância de aterragem | 1630 m |
 
 Motores: General Electric CF34-8C.
 
@@ -1273,7 +1287,7 @@ Modelos: BCS1, BCS3. Fonte: <https://en.wikipedia.org/wiki/BCS3>
 | Peso máximo à descolagem | 63.1 t |
 | Lugares | 108 to 133 |
 | Cruzeiro | Mach 0.78 |
-| Alcance | 6300 km |
+| Alcance | 6300 km \* |
 | Primeiro voo | 2013 |
 | Altitude máxima | 41000 ft (EASA) |
 | Velocidade máxima | Mach 0.82 (EASA) |
@@ -1281,6 +1295,7 @@ Modelos: BCS1, BCS3. Fonte: <https://en.wikipedia.org/wiki/BCS3>
 | Limite certificado de passageiros | 127 (EASA) |
 | Carga paga máxima | 15.1 t |
 | Distância de descolagem | 1500 m |
+| Distância de aterragem | 1390 m |
 
 Motores: Pratt & Whitney PW1500G.
 
@@ -1298,7 +1313,7 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/20964/en>
 | Peso máximo à descolagem | 70.9 t |
 | Lugares | 130 to 160 |
 | Cruzeiro | Mach 0.78 |
-| Alcance | 6570 km |
+| Alcance | 6570 km \* |
 | Primeiro voo | 2015 |
 | Altitude máxima | 41000 ft (EASA) |
 | Velocidade máxima | Mach 0.82 (EASA) |
@@ -1306,6 +1321,7 @@ Ficha de certificação: <https://www.easa.europa.eu/en/downloads/20964/en>
 | Limite certificado de passageiros | 149 (EASA) |
 | Carga paga máxima | 18.7 t |
 | Distância de descolagem | 1900 m |
+| Distância de aterragem | 1510 m |
 
 Motores: Pratt & Whitney PW1500G.
 

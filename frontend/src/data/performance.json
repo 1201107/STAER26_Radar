@@ -118,11 +118,12 @@
     "takeoff": 3050
   },
   "B744": {
-    "fuel": "204,360 L",
-    "takeoff": 3300,
-    "maxMach": 0.92
+    "fuel": "216,840 L",
+    "takeoff": 2955,
+    "maxMach": 0.92,
+    "landing": 2175
   },
-  "B748": {},
+  "B748": {"fuel": "238,610 L", "payload": 76.1, "ceiling": 43100, "maxMach": 0.9},
   "B752": {
     "ceiling": 42000,
     "fuel": "43,490 L",
@@ -142,17 +143,19 @@
     "fuel": "13 t",
     "payload": 13.1,
     "takeoff": 2100,
-    "maxMach": 0.82
+    "maxMach": 0.82,
+    "landing": 1244
   },
   "E195": {
     "ceiling": 41000,
     "fuel": "13 t",
     "payload": 13.9,
     "takeoff": 2179,
-    "maxMach": 0.82
+    "maxMach": 0.82,
+    "landing": 1275
   },
-  "E290": {},
-  "E295": {},
+  "E290": {"payload": 13.5, "takeoff": 1615, "landing": 1215, "ceiling": 41000, "maxMach": 0.82},
+  "E295": {"payload": 16.15, "takeoff": 1840, "landing": 1290, "ceiling": 41000, "maxMach": 0.82},
   "AT76": {
     "ceiling": 25000,
     "fuel": "5 t",
@@ -164,27 +167,31 @@
     "ceiling": 27000,
     "fuel": "6,526 L",
     "payload": 8.5,
-    "takeoff": 1425
+    "takeoff": 1425,
+    "landing": 1289
   },
   "CRJ9": {
     "ceiling": 41000,
     "fuel": "8.9 t",
     "payload": 10.2,
     "takeoff": 1770,
-    "maxMach": 0.82
+    "maxMach": 0.82,
+    "landing": 1630
   },
   "BCS1": {
     "ceiling": 41000,
     "fuel": "21,918 L",
     "payload": 15.1,
     "takeoff": 1500,
-    "maxMach": 0.82
+    "maxMach": 0.82,
+    "landing": 1390
   },
   "BCS3": {
     "ceiling": 41000,
     "fuel": "21,918 L",
     "payload": 18.7,
     "takeoff": 1900,
-    "maxMach": 0.82
+    "maxMach": 0.82,
+    "landing": 1510
   }
 }
