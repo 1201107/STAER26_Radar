@@ -1,4 +1,5 @@
 
+import { emergency } from "../services/emergency";
 import { Fragment, useEffect, useState } from "react";
 import { divIcon } from "leaflet";
 import {
@@ -16,7 +17,11 @@ import type {
   AircraftPosition,
   FlightRoute,
   Pin,
+  Airport,
+  ExternalStatus,
 } from "../types/aircraft";
+import { greatCircle, isRouteDoubtful } from "../services/geo";
+import { airportLink } from "../services/airports";
 
 // Radius that adsb.lol covers around the pin (250 nautical miles)
 const PIN_RADIUS_METERS = 250 * 1852;
@@ -29,6 +34,24 @@ const pinIcon = divIcon({
 });
 
 // While placing a pin, the next click on the map sets it
+function PinStatus({ status, planes }: { status: ExternalStatus; planes: number }) {
+  const wait = status.retry_in;
+  return (
+    <div className={`pin-status${status.error ? " failed" : ""}`} role="status">
+      {status.error ? (
+        <>
+          <strong>{status.error}</strong>
+          {wait !== null &&
+            ` · next try in ${wait >= 60 ? `${Math.ceil(wait / 60)} min` : `${wait} s`}`}
+        </>
+      ) : (
+        `adsb.lol: ${planes} aircraft shown · every ${status.interval} s`
+      )}
+      {` · ${status.requests} requests since the server started`}
+    </div>
+  );
+}
+
 function PinPlacer({
   active,
   onPlace,
@@ -60,14 +83,6 @@ function getAircraftColor(vertRate: number | null): string {
   return "#9ca3af";
 }
 
-// Format field names for popups
-function formatLabel(key: string): string {
-  return key
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
-
-// Display all available airport information
 function AirportPopup({
   title,
   airport,
@@ -76,19 +91,24 @@ function AirportPopup({
   airport: FlightRoute["origin"];
 }) {
   if (!airport) return null;
+  const code = airport.icao_code ?? airport.iata_code;
 
   return (
     <Popup>
       <div>
         <strong>{title}</strong>
         <hr />
-
-        {Object.entries(airport).map(([key, value]) => (
-          <div key={key}>
-            <strong>{formatLabel(key)}:</strong>{" "}
-            {value ?? "N/A"}
-          </div>
-        ))}
+        <div>{airport.name ?? "Unknown airport"}</div>
+        <div>
+          {[airport.iata_code, airport.icao_code, airport.municipality, airport.country_name]
+            .filter(Boolean)
+            .join(" · ")}
+        </div>
+        {code && (
+          <a href={airportLink(code)} target="_blank">
+            Airport page ↗
+          </a>
+        )}
       </div>
     </Popup>
   );
@@ -102,12 +122,13 @@ function createAircraftIcon(aircraft: Aircraft) {
   const color = getAircraftColor(aircraft.vert_rate);
   const rotation = Math.round(aircraft.track ?? 0) % 360;
 
-  const key = `${color}-${rotation}`;
+  const urgent = emergency(aircraft) !== null;
+  const key = `${color}-${rotation}-${urgent}`;
   const cached = iconCache.get(key);
   if (cached) return cached;
 
   const icon = divIcon({
-    className: "aircraft-icon-wrapper",
+    className: urgent ? "aircraft-icon-wrapper emergency-marker" : "aircraft-icon-wrapper",
     html: `
       <div style="
         width: 36px;
@@ -199,6 +220,7 @@ interface AircraftMapProps {
   onSelect: (hex: string) => void;
   flightRoute: FlightRoute | null;
   pin: Pin | null;
+  externalStatus: ExternalStatus | null;
   onPinChange: (pin: Pin | null) => void;
 }
 
@@ -209,6 +231,7 @@ export default function AircraftMap({
   onSelect,
   flightRoute,
   pin,
+  externalStatus,
   onPinChange,
 }: AircraftMapProps) {
   const [placingPin, setPlacingPin] = useState(false);
@@ -235,18 +258,35 @@ export default function AircraftMap({
       ? [selectedPlane.lat, selectedPlane.lon]
       : null;
 
-  const originPosition: [number, number] | null =
-    hasOrigin
-      ? [origin.latitude!, origin.longitude!]
+  // Paths start at the aircraft, so they stay continuous across the antimeridian
+  const path = (airport: Airport | undefined): [number, number][] | null =>
+    selectedPosition && airport?.latitude != null && airport.longitude != null
+      ? greatCircle(selectedPosition, [airport.latitude, airport.longitude])
       : null;
 
+  const originPath = path(origin);
+  const destinationPath = path(destination);
+
+  // The airport marker goes where its path ends
+  const originPosition: [number, number] | null =
+    originPath?.at(-1) ??
+    (hasOrigin ? [origin.latitude!, origin.longitude!] : null);
+
   const destinationPosition: [number, number] | null =
-    hasDestination
-      ? [destination.latitude!, destination.longitude!]
-      : null;
+    destinationPath?.at(-1) ??
+    (hasDestination ? [destination.latitude!, destination.longitude!] : null);
+
+  const doubtful = isRouteDoubtful(selectedPlane, flightRoute);
 
   return (
     <div className="map-container">
+
+      {pin && externalStatus && (
+        <PinStatus
+          status={externalStatus}
+          planes={aircraft.filter((plane) => plane.source !== "local").length}
+        />
+      )}
 
       {/* Map controls */}
       <div className="map-controls">
@@ -265,6 +305,10 @@ export default function AircraftMap({
             Remove pin
           </button>
         )}
+
+        <a href="/airport.html" target="_blank">
+          Airports ↗
+        </a>
 
         <label>
           <input
@@ -341,33 +385,27 @@ export default function AircraftMap({
           </Marker>
         )}
 
-        {/* Flight route: origin -> aircraft */}
-        {selectedPosition && originPosition && (
+        {/* Flight route: origin -> aircraft, along the great circle */}
+        {originPath && (
           <Polyline
-            positions={[
-              originPosition,
-              selectedPosition,
-            ]}
+            positions={originPath}
             pathOptions={{
               color: "#22c55e",
               weight: 2,
-              opacity: 0.8,
+              opacity: doubtful ? 0.35 : 0.8,
               dashArray: "8, 8",
             }}
           />
         )}
 
         {/* Flight route: aircraft -> destination */}
-        {selectedPosition && destinationPosition && (
+        {destinationPath && (
           <Polyline
-            positions={[
-              selectedPosition,
-              destinationPosition,
-            ]}
+            positions={destinationPath}
             pathOptions={{
               color: "#38bdf8",
               weight: 2,
-              opacity: 0.8,
+              opacity: doubtful ? 0.35 : 0.8,
               dashArray: "8, 8",
             }}
           />
@@ -435,7 +473,12 @@ export default function AircraftMap({
                 position={position}
                 icon={createAircraftIcon(plane)}
                 eventHandlers={{
-                  click: () => onSelect(plane.hex),
+                  click: () => {
+                    if (!placingPin) return onSelect(plane.hex);
+                    const [lat, lon] = position;
+                    onPinChange({ lat, lon });
+                    setPlacingPin(false);
+                  },
                 }}
               >
                 <Popup>

@@ -1,3 +1,4 @@
+import categories from "../data/aircraft-categories.json";
 import type { Aircraft } from "../types/aircraft";
 
 export const FILTER_LABELS = {
@@ -20,21 +21,7 @@ export const NO_FILTERS: Filters = {
 };
 
 // ADS-B emitter categories
-const CATEGORIES: Record<string, string> = {
-  A1: "Light",
-  A2: "Small",
-  A3: "Large",
-  A4: "Large (high vortex)",
-  A5: "Heavy",
-  A6: "High performance",
-  A7: "Helicopter",
-  B1: "Glider",
-  B2: "Balloon",
-  B4: "Ultralight",
-  B6: "Drone",
-  C1: "Ground vehicle",
-  C2: "Ground vehicle",
-};
+const CATEGORIES: Record<string, string> = categories;
 
 function valuesOf(plane: Aircraft, key: FilterKey): string[] {
   if (key === "classification") {

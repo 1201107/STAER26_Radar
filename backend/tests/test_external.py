@@ -74,6 +74,24 @@ def test_rate_limit_is_respected(monkeypatch):
     assert len(calls) == 1
 
 
+def test_status_and_growing_wait(monkeypatch):
+    fake_get(monkeypatch, Response(429))
+    external = ExternalADSB(interval=40)
+    external.get_region(41, -8)
+    status = external.status()
+    assert status["requests"] == 1
+    assert status["error"] == "adsb.lol request limit reached"
+    assert 590 < status["retry_in"] <= 600
+    external.blocked_until = external.last_request = 0
+    external.get_region(41, -8)
+    assert 1190 < external.status()["retry_in"] <= 1200
+    fake_get(monkeypatch, Response())
+    external.blocked_until = external.last_request = 0
+    external.get_region(41, -8)
+    assert external.status()["retry_in"] is None
+    assert external.limited == 0
+
+
 def test_history_does_not_go_back():
     history = AircraftHistory()
     history.update([plane(seen_pos=0)])

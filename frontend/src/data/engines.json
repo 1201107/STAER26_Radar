@@ -1,0 +1,827 @@
+{
+  "engines": {
+    "CFM56-5B": {
+      "source": "https://en.wikipedia.org/wiki/CFM56",
+      "facts": [
+        [
+          "Bypass ratio",
+          "5.4 to 6.0"
+        ],
+        [
+          "Pressure ratio",
+          "32.6 to 35.5"
+        ],
+        [
+          "Stages",
+          "Fan, 4 LP, 9 HP compressor; 1 HP, 4 LP turbine"
+        ],
+        [
+          "Thrust",
+          "96 to 147 kN"
+        ]
+      ]
+    },
+    "IAE V2500-A5": {
+      "source": "https://en.wikipedia.org/wiki/IAE_V2500",
+      "facts": [
+        [
+          "Fan diameter",
+          "161 cm"
+        ],
+        [
+          "Bypass ratio",
+          "4.5 to 4.9:1"
+        ],
+        [
+          "Stages",
+          "Fan, 4 LP, 10 HP compressor; 2 HP, 5 LP turbine"
+        ],
+        [
+          "Thrust",
+          "about 105 to 147 kN"
+        ]
+      ]
+    },
+    "CFM LEAP-1A": {
+      "source": "https://en.wikipedia.org/wiki/CFM_International_LEAP",
+      "facts": [
+        [
+          "Fan diameter",
+          "198 cm, composite blades"
+        ],
+        [
+          "Bypass ratio",
+          "11:1"
+        ],
+        [
+          "Pressure ratio",
+          "40:1"
+        ],
+        [
+          "Stages",
+          "Fan, 3 LP, 10 HP compressor; 2 HP, 7 LP turbine"
+        ],
+        [
+          "Thrust",
+          "up to 143 kN"
+        ]
+      ]
+    },
+    "Pratt & Whitney PW1100G": {
+      "source": "https://en.wikipedia.org/wiki/PW1000G",
+      "facts": [
+        [
+          "Fan diameter",
+          "206 cm, 20 blades"
+        ],
+        [
+          "Bypass ratio",
+          "12.5:1"
+        ],
+        [
+          "Gearbox",
+          "About 3:1 between fan and low-pressure spool"
+        ],
+        [
+          "Stages",
+          "Geared fan, 3 LP, 8 HP compressor; 2 HP, 3 LP turbine"
+        ],
+        [
+          "Thrust",
+          "107 to 156 kN"
+        ]
+      ]
+    },
+    "CFM56-7B": {
+      "source": "https://en.wikipedia.org/wiki/CFM56",
+      "facts": [
+        [
+          "Fan diameter",
+          "155 cm"
+        ],
+        [
+          "Bypass ratio",
+          "5.1 to 5.5"
+        ],
+        [
+          "Pressure ratio",
+          "32.8"
+        ],
+        [
+          "Stages",
+          "Fan, 3 LP, 9 HP compressor; 1 HP, 4 LP turbine"
+        ],
+        [
+          "Thrust",
+          "87 to 121 kN"
+        ]
+      ]
+    },
+    "CFM LEAP-1B": {
+      "source": "https://en.wikipedia.org/wiki/CFM_International_LEAP",
+      "facts": [
+        [
+          "Fan diameter",
+          "176 cm, composite blades"
+        ],
+        [
+          "Bypass ratio",
+          "9:1"
+        ],
+        [
+          "Turbine",
+          "2 HP, 5 LP stages"
+        ],
+        [
+          "Thrust",
+          "up to 130 kN"
+        ]
+      ]
+    },
+    "Rolls-Royce Trent 700": {
+      "source": "https://en.wikipedia.org/wiki/RR_Trent",
+      "facts": [
+        [
+          "Fan diameter",
+          "247 cm, 26 blades"
+        ],
+        [
+          "Bypass ratio",
+          "5:1"
+        ],
+        [
+          "Pressure ratio",
+          "36:1"
+        ],
+        [
+          "Spools",
+          "Three: 8 IP, 6 HP compressor; 1 HP, 1 IP, 4 LP turbine"
+        ],
+        [
+          "Thrust",
+          "300 to 316 kN"
+        ]
+      ]
+    },
+    "General Electric CF6-80E1": {
+      "source": "https://en.wikipedia.org/wiki/General_Electric_CF6",
+      "facts": [
+        [
+          "Fan diameter",
+          "244 cm"
+        ],
+        [
+          "Bypass ratio",
+          "about 5:1"
+        ],
+        [
+          "Pressure ratio",
+          "about 33 to 35:1"
+        ],
+        [
+          "Thrust",
+          "about 293 to 320 kN"
+        ]
+      ]
+    },
+    "Pratt & Whitney PW4000-100": {
+      "source": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_PW4000",
+      "facts": [
+        [
+          "Fan diameter",
+          "254 cm"
+        ],
+        [
+          "Bypass ratio",
+          "4.9:1"
+        ],
+        [
+          "Pressure ratio",
+          "32 to 34:1"
+        ],
+        [
+          "Compressor",
+          "Fan, 5 LP and 11 HP stages"
+        ],
+        [
+          "Thrust",
+          "287 to 311 kN"
+        ]
+      ]
+    },
+    "Rolls-Royce Trent 7000": {
+      "source": "https://en.wikipedia.org/wiki/RR_Trent",
+      "facts": [
+        [
+          "Fan diameter",
+          "284 cm, 20 blades"
+        ],
+        [
+          "Bypass ratio",
+          "10:1"
+        ],
+        [
+          "Pressure ratio",
+          "50:1"
+        ],
+        [
+          "Spools",
+          "Three"
+        ],
+        [
+          "Thrust",
+          "300 to 320 kN"
+        ]
+      ]
+    },
+    "Rolls-Royce Trent XWB": {
+      "source": "https://en.wikipedia.org/wiki/RR_Trent",
+      "facts": [
+        [
+          "Fan diameter",
+          "300 cm, 22 blades"
+        ],
+        [
+          "Bypass ratio",
+          "9.6:1"
+        ],
+        [
+          "Pressure ratio",
+          "50:1"
+        ],
+        [
+          "Spools",
+          "Three: 8 IP, 6 HP compressor; 1 HP, 2 IP, 6 LP turbine"
+        ],
+        [
+          "Thrust",
+          "370 to 430 kN"
+        ]
+      ]
+    },
+    "Rolls-Royce Trent 900": {
+      "source": "https://en.wikipedia.org/wiki/RR_Trent",
+      "facts": [
+        [
+          "Fan diameter",
+          "295 cm, 24 blades"
+        ],
+        [
+          "Bypass ratio",
+          "about 8.5:1"
+        ],
+        [
+          "Pressure ratio",
+          "37 to 39:1"
+        ],
+        [
+          "Spools",
+          "Three"
+        ],
+        [
+          "Thrust",
+          "334 to 374 kN"
+        ]
+      ]
+    },
+    "Engine Alliance GP7200": {
+      "source": "https://en.wikipedia.org/wiki/Engine_Alliance_GP7000",
+      "facts": [
+        [
+          "Fan diameter",
+          "296 cm, 24 hollow titanium blades"
+        ],
+        [
+          "Bypass ratio",
+          "8.8:1"
+        ],
+        [
+          "Pressure ratio",
+          "43.9:1"
+        ],
+        [
+          "Stages",
+          "Fan, 5 LP, 9 HP compressor; 2 HP, 6 LP turbine"
+        ],
+        [
+          "Thrust",
+          "332 to 363 kN"
+        ]
+      ]
+    },
+    "General Electric GEnx-1B": {
+      "source": "https://en.wikipedia.org/wiki/GEnx",
+      "facts": [
+        [
+          "Fan diameter",
+          "282 cm"
+        ],
+        [
+          "Bypass ratio",
+          "up to 9:1"
+        ],
+        [
+          "HP compressor",
+          "10 stages"
+        ],
+        [
+          "Thrust",
+          "255 to 358 kN"
+        ]
+      ]
+    },
+    "Rolls-Royce Trent 1000": {
+      "source": "https://en.wikipedia.org/wiki/RR_Trent",
+      "facts": [
+        [
+          "Fan diameter",
+          "284 cm, 20 blades"
+        ],
+        [
+          "Bypass ratio",
+          "10:1"
+        ],
+        [
+          "Pressure ratio",
+          "50:1"
+        ],
+        [
+          "Spools",
+          "Three"
+        ],
+        [
+          "Thrust",
+          "285 to 331 kN"
+        ]
+      ]
+    },
+    "General Electric GE90-94B": {
+      "source": "https://en.wikipedia.org/wiki/GE90",
+      "facts": [
+        [
+          "Fan diameter",
+          "312 cm"
+        ],
+        [
+          "Bypass ratio",
+          "8.4 to 9:1"
+        ],
+        [
+          "Pressure ratio",
+          "40:1"
+        ],
+        [
+          "Stages",
+          "Fan, 3 LP, 10 HP compressor; 2 HP, 6 LP turbine"
+        ],
+        [
+          "Thrust",
+          "361 to 433 kN (GE90 -76B to -94B)"
+        ]
+      ]
+    },
+    "Pratt & Whitney PW4000-112": {
+      "source": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_PW4000",
+      "facts": [
+        [
+          "Fan diameter",
+          "284 cm"
+        ],
+        [
+          "Bypass ratio",
+          "5.8 to 6.4:1"
+        ],
+        [
+          "Pressure ratio",
+          "34 to 43:1"
+        ],
+        [
+          "Compressor",
+          "Fan, 6 LP and 11 HP stages"
+        ],
+        [
+          "Thrust",
+          "344 to 408 kN"
+        ]
+      ]
+    },
+    "Rolls-Royce Trent 800": {
+      "source": "https://en.wikipedia.org/wiki/Rolls-Royce_Trent_800",
+      "facts": [
+        [
+          "Fan diameter",
+          "280 cm, 26 titanium blades"
+        ],
+        [
+          "Bypass ratio",
+          "6.4:1"
+        ],
+        [
+          "Pressure ratio",
+          "34 to 41:1"
+        ],
+        [
+          "Spools",
+          "Three: 8 IP, 6 HP compressor; 1 HP, 1 IP, 5 LP turbine"
+        ],
+        [
+          "Thrust",
+          "341 to 413 kN"
+        ]
+      ]
+    },
+    "General Electric GE90-115B": {
+      "source": "https://en.wikipedia.org/wiki/GE90",
+      "facts": [
+        [
+          "Fan diameter",
+          "325 cm, 22 composite blades"
+        ],
+        [
+          "Bypass ratio",
+          "9:1"
+        ],
+        [
+          "Pressure ratio",
+          "42:1"
+        ],
+        [
+          "Stages",
+          "Fan, 4 LP, 9 HP compressor; 2 HP, 6 LP turbine"
+        ],
+        [
+          "Thrust",
+          "up to 514 kN"
+        ]
+      ]
+    },
+    "Pratt & Whitney PW4000-94": {
+      "source": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_PW4000",
+      "facts": [
+        [
+          "Fan diameter",
+          "239 cm"
+        ],
+        [
+          "Bypass ratio",
+          "4.8 to 5:1"
+        ],
+        [
+          "Pressure ratio",
+          "27.5 to 32.3:1"
+        ],
+        [
+          "Compressor",
+          "Fan, 4 LP and 11 HP stages"
+        ],
+        [
+          "Thrust",
+          "222 to 276 kN"
+        ]
+      ]
+    },
+    "General Electric CF6-80C2": {
+      "source": "https://en.wikipedia.org/wiki/General_Electric_CF6",
+      "facts": [
+        [
+          "Fan diameter",
+          "236 cm"
+        ],
+        [
+          "Bypass ratio",
+          "about 5:1"
+        ],
+        [
+          "Pressure ratio",
+          "about 27 to 32:1"
+        ],
+        [
+          "Stages",
+          "Fan, 4 LP, 14 HP compressor; 2 HP, 5 LP turbine"
+        ],
+        [
+          "Thrust",
+          "about 232 to 276 kN"
+        ]
+      ]
+    },
+    "Rolls-Royce RB211-524G/H": {
+      "source": "https://en.wikipedia.org/wiki/Rolls-Royce_RB211",
+      "facts": [
+        [
+          "Bypass ratio",
+          "4.3:1"
+        ],
+        [
+          "Pressure ratio",
+          "about 33:1"
+        ],
+        [
+          "Spools",
+          "Three"
+        ],
+        [
+          "Thrust",
+          "253 to 264 kN"
+        ]
+      ]
+    },
+    "General Electric GEnx-2B": {
+      "source": "https://en.wikipedia.org/wiki/GEnx",
+      "facts": [
+        [
+          "Fan diameter",
+          "266 cm"
+        ],
+        [
+          "Thrust",
+          "300 kN (take-off)"
+        ]
+      ]
+    },
+    "Rolls-Royce RB211-535E4": {
+      "source": "https://en.wikipedia.org/wiki/Rolls-Royce_RB211",
+      "facts": [
+        [
+          "Fan diameter",
+          "188 cm"
+        ],
+        [
+          "Bypass ratio",
+          "4.4:1"
+        ],
+        [
+          "Pressure ratio",
+          "25:1"
+        ],
+        [
+          "Spools",
+          "Three: 6 IP, 6 HP compressor stages"
+        ],
+        [
+          "Thrust",
+          "about 180 to 190 kN"
+        ]
+      ]
+    },
+    "Pratt & Whitney PW2000": {
+      "source": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_PW2000",
+      "facts": [
+        [
+          "Diameter",
+          "199 cm (whole engine)"
+        ],
+        [
+          "Bypass ratio",
+          "6:1"
+        ],
+        [
+          "Stages",
+          "Fan, 4 LP, 12 HP compressor; 2 HP, 5 LP turbine"
+        ],
+        [
+          "Thrust",
+          "171 to 195 kN"
+        ]
+      ]
+    },
+    "General Electric CF34-10E": {
+      "source": "https://en.wikipedia.org/wiki/General_Electric_CF34",
+      "facts": [
+        [
+          "Bypass ratio",
+          "5.4:1"
+        ],
+        [
+          "Compressor",
+          "3 LP and 9 HP stages"
+        ],
+        [
+          "Turbine",
+          "1 HP stage and LP turbine"
+        ],
+        [
+          "Thrust",
+          "about 82 to 91 kN"
+        ]
+      ]
+    },
+    "Pratt & Whitney PW1900G": {
+      "source": "https://en.wikipedia.org/wiki/PW1000G",
+      "facts": [
+        [
+          "Bypass ratio",
+          "12:1"
+        ],
+        [
+          "Thrust",
+          "76 to 102 kN"
+        ]
+      ]
+    },
+    "Pratt & Whitney Canada PW127": {
+      "source": "https://en.wikipedia.org/wiki/PW100",
+      "facts": [
+        [
+          "Type",
+          "Two-spool turboprop"
+        ],
+        [
+          "Power",
+          "about 1,950 kW (PW127M)"
+        ],
+        [
+          "Compressor",
+          "Two centrifugal stages"
+        ]
+      ]
+    },
+    "Pratt & Whitney Canada PW150A": {
+      "source": "https://en.wikipedia.org/wiki/PW100",
+      "facts": [
+        [
+          "Type",
+          "Turboprop"
+        ],
+        [
+          "Power",
+          "about 3,700 kW"
+        ],
+        [
+          "Compressor",
+          "3 axial and 1 centrifugal stage"
+        ]
+      ]
+    },
+    "General Electric CF34-8C": {
+      "source": "https://en.wikipedia.org/wiki/General_Electric_CF34",
+      "facts": [
+        [
+          "Fan diameter",
+          "117 cm"
+        ],
+        [
+          "Bypass ratio",
+          "5:1"
+        ],
+        [
+          "Pressure ratio",
+          "28 to 28.5:1"
+        ],
+        [
+          "HP compressor",
+          "10 stages"
+        ],
+        [
+          "Thrust",
+          "61 to 65 kN"
+        ]
+      ]
+    },
+    "Pratt & Whitney PW1500G": {
+      "source": "https://en.wikipedia.org/wiki/PW1000G",
+      "facts": [
+        [
+          "Fan diameter",
+          "185 cm, 18 blades"
+        ],
+        [
+          "Bypass ratio",
+          "12.5:1"
+        ],
+        [
+          "Gearbox",
+          "3.06:1"
+        ],
+        [
+          "Thrust",
+          "85 to 104 kN"
+        ]
+      ]
+    }
+  },
+  "byAircraft": {
+    "A319": [
+      "CFM56-5B",
+      "IAE V2500-A5"
+    ],
+    "A320": [
+      "CFM56-5B",
+      "IAE V2500-A5"
+    ],
+    "A321": [
+      "CFM56-5B",
+      "IAE V2500-A5"
+    ],
+    "A20N": [
+      "CFM LEAP-1A",
+      "Pratt & Whitney PW1100G"
+    ],
+    "A21N": [
+      "CFM LEAP-1A",
+      "Pratt & Whitney PW1100G"
+    ],
+    "B737": [
+      "CFM56-7B"
+    ],
+    "B738": [
+      "CFM56-7B"
+    ],
+    "B739": [
+      "CFM56-7B"
+    ],
+    "B38M": [
+      "CFM LEAP-1B"
+    ],
+    "B39M": [
+      "CFM LEAP-1B"
+    ],
+    "A332": [
+      "Rolls-Royce Trent 700",
+      "General Electric CF6-80E1",
+      "Pratt & Whitney PW4000-100"
+    ],
+    "A333": [
+      "Rolls-Royce Trent 700",
+      "General Electric CF6-80E1",
+      "Pratt & Whitney PW4000-100"
+    ],
+    "A339": [
+      "Rolls-Royce Trent 7000"
+    ],
+    "A359": [
+      "Rolls-Royce Trent XWB"
+    ],
+    "A35K": [
+      "Rolls-Royce Trent XWB"
+    ],
+    "A388": [
+      "Rolls-Royce Trent 900",
+      "Engine Alliance GP7200"
+    ],
+    "B788": [
+      "General Electric GEnx-1B",
+      "Rolls-Royce Trent 1000"
+    ],
+    "B789": [
+      "General Electric GEnx-1B",
+      "Rolls-Royce Trent 1000"
+    ],
+    "B78X": [
+      "General Electric GEnx-1B",
+      "Rolls-Royce Trent 1000"
+    ],
+    "B772": [
+      "General Electric GE90-94B",
+      "Pratt & Whitney PW4000-112",
+      "Rolls-Royce Trent 800"
+    ],
+    "B77W": [
+      "General Electric GE90-115B"
+    ],
+    "B744": [
+      "Pratt & Whitney PW4000-94",
+      "General Electric CF6-80C2",
+      "Rolls-Royce RB211-524G/H"
+    ],
+    "B748": [
+      "General Electric GEnx-2B"
+    ],
+    "B752": [
+      "Rolls-Royce RB211-535E4",
+      "Pratt & Whitney PW2000"
+    ],
+    "B763": [
+      "General Electric CF6-80C2",
+      "Pratt & Whitney PW4000-94",
+      "Rolls-Royce RB211-524G/H"
+    ],
+    "E190": [
+      "General Electric CF34-10E"
+    ],
+    "E195": [
+      "General Electric CF34-10E"
+    ],
+    "E290": [
+      "Pratt & Whitney PW1900G"
+    ],
+    "E295": [
+      "Pratt & Whitney PW1900G"
+    ],
+    "AT76": [
+      "Pratt & Whitney Canada PW127"
+    ],
+    "DH8D": [
+      "Pratt & Whitney Canada PW150A"
+    ],
+    "CRJ9": [
+      "General Electric CF34-8C"
+    ],
+    "BCS1": [
+      "Pratt & Whitney PW1500G"
+    ],
+    "BCS3": [
+      "Pratt & Whitney PW1500G"
+    ]
+  }
+}

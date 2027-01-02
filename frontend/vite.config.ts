@@ -6,6 +6,10 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: {
+      // Three pages: the map, the aircraft sheet and the airport page
+      rollupOptions: { input: ["index.html", "aircraft.html", "airport.html"] },
+    },
     server: {
       host: "0.0.0.0",
       proxy: {

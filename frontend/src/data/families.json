@@ -1,0 +1,172 @@
+{
+  "747": {
+    "name": "Boeing 747",
+    "source": "https://en.wikipedia.org/wiki/747-400",
+    "notes": {
+      "wing": "Highly swept wing (about 37°) for fast cruise. The 747-8 has a new wing with raked tips.",
+      "structure": "Partial upper deck in the hump, a result of the raised cockpit that allows nose cargo loading on freighters.",
+      "controls": "Hydraulic controls with four independent systems.",
+      "engines": "Four underwing turbofans. The 747-8 uses the GEnx-2B."
+    }
+  },
+  "757": {
+    "name": "Boeing 757",
+    "source": "https://en.wikipedia.org/wiki/B-757",
+    "notes": {
+      "wing": "Supercritical wing of modest sweep, with strong short-field performance.",
+      "structure": "Single-aisle, with the 707/737 fuselage width and tall landing gear.",
+      "controls": "Conventional hydraulic controls; two-crew glass cockpit shared with the 767.",
+      "engines": "Two Rolls-Royce RB211 or Pratt & Whitney PW2000 turbofans."
+    }
+  },
+  "767": {
+    "name": "Boeing 767",
+    "source": "https://en.wikipedia.org/wiki/B767",
+    "notes": {
+      "wing": "Thick supercritical wing with about 31° sweep.",
+      "structure": "Twin-aisle with a narrow wide-body fuselage, seven abreast.",
+      "controls": "Conventional hydraulic controls; cockpit rating shared with the 757.",
+      "engines": "Two CF6, PW4000 or RB211 turbofans."
+    }
+  },
+  "777": {
+    "name": "Boeing 777",
+    "source": "https://en.wikipedia.org/wiki/777-200",
+    "notes": {
+      "wing": "Large aluminium wing; the 300ER adds raked wingtips.",
+      "structure": "Wide circular fuselage and six-wheel main landing gear bogies.",
+      "controls": "Boeing's first fly-by-wire airliner, keeping a conventional yoke.",
+      "engines": "Two very large turbofans. The 300ER uses only the GE90-115B."
+    }
+  },
+  "787": {
+    "name": "Boeing 787 Dreamliner",
+    "source": "https://en.wikipedia.org/wiki/B787",
+    "notes": {
+      "wing": "Composite wing with raked tips that bends noticeably upwards in flight.",
+      "structure": "About half composite by weight, with one-piece fuselage barrel sections. Allows higher cabin pressure and humidity.",
+      "controls": "Fly-by-wire. Largely electric systems replace engine bleed air.",
+      "engines": "Two GE GEnx or Rolls-Royce Trent 1000 turbofans with chevron nacelles."
+    }
+  },
+  "a320": {
+    "name": "Airbus A320 family",
+    "source": "https://en.wikipedia.org/wiki/A320",
+    "notes": {
+      "wing": "Thin, fairly high aspect ratio wing with about 25° sweep. Sharklets (standard on neo) cut induced drag at the tip.",
+      "structure": "Aluminium alloy fuselage with a wider cross-section than the 737. The tail is mostly composite.",
+      "controls": "First airliner with digital fly-by-wire: side-sticks and flight envelope protection.",
+      "engines": "Two underwing turbofans. ceo: CFM56 or IAE V2500. neo: CFM LEAP-1A or Pratt & Whitney PW1100G geared turbofan."
+    }
+  },
+  "737ng": {
+    "name": "Boeing 737 Next Generation",
+    "source": "https://en.wikipedia.org/wiki/B738",
+    "notes": {
+      "wing": "New wing compared with earlier 737s, with more area and fuel. Blended or split winglets are common.",
+      "structure": "Keeps the 737 fuselage cross-section and a low ground clearance, hence the flattened engine nacelles.",
+      "controls": "Conventional cable and hydraulic controls with manual reversion.",
+      "engines": "Two CFM56-7B high-bypass turbofans."
+    }
+  },
+  "737max": {
+    "name": "Boeing 737 MAX",
+    "source": "https://en.wikipedia.org/wiki/B38M",
+    "notes": {
+      "wing": "737NG wing with split-tip Advanced Technology winglets.",
+      "structure": "Longer nose landing gear and engines moved forward and up to fit the larger fan.",
+      "controls": "Conventional controls plus MCAS, redesigned after the 2018 and 2019 accidents.",
+      "engines": "Two CFM LEAP-1B turbofans with a larger fan than the CFM56."
+    }
+  },
+  "a330": {
+    "name": "Airbus A330",
+    "source": "https://en.wikipedia.org/wiki/A330",
+    "notes": {
+      "wing": "Long wing of about 30° sweep, shared in origin with the A340. The A330neo adds span and curved tips.",
+      "structure": "Wide-body, two aisles, 5.64 m circular fuselage. Mainly aluminium with composite control surfaces.",
+      "controls": "Fly-by-wire with side-sticks, cockpit commonality with the A320.",
+      "engines": "Two turbofans: CF6-80E, PW4000 or Trent 700. A330neo: Trent 7000."
+    }
+  },
+  "a350": {
+    "name": "Airbus A350",
+    "source": "https://en.wikipedia.org/wiki/A350",
+    "notes": {
+      "wing": "Carbon composite wing with a curved raked tip. Flaps adjust in flight to optimise lift distribution.",
+      "structure": "More than half of the airframe is composite, including fuselage panels and wing.",
+      "controls": "Fly-by-wire with side-sticks and large shared displays.",
+      "engines": "Two Rolls-Royce Trent XWB turbofans."
+    }
+  },
+  "a380": {
+    "name": "Airbus A380",
+    "source": "https://en.wikipedia.org/wiki/A380",
+    "notes": {
+      "wing": "Very large wing, sized for heavier future variants. Wingtip fences.",
+      "structure": "Full-length double deck with an oval cross-section. GLARE fibre-metal laminate in the upper fuselage.",
+      "controls": "Fly-by-wire with electro-hydrostatic backup actuators.",
+      "engines": "Four Trent 900 or Engine Alliance GP7200 turbofans; thrust reversers on the inner two only."
+    }
+  },
+  "ejet": {
+    "name": "Embraer E-Jet",
+    "source": "https://en.wikipedia.org/wiki/E190",
+    "notes": {
+      "wing": "Low swept wing with winglets.",
+      "structure": "Double-bubble fuselage, four abreast with no middle seats.",
+      "controls": "Fly-by-wire with control yokes.",
+      "engines": "Two GE CF34-10E turbofans with FADEC."
+    }
+  },
+  "e2": {
+    "name": "Embraer E-Jet E2",
+    "source": "https://en.wikipedia.org/wiki/E190-E2",
+    "notes": {
+      "wing": "New high aspect ratio wing (about 11 to 12) with raked tips.",
+      "structure": "Keeps the four-abreast E-Jet fuselage with new, taller landing gear.",
+      "controls": "Full fly-by-wire.",
+      "engines": "Two Pratt & Whitney PW1900G geared turbofans."
+    }
+  },
+  "atr": {
+    "name": "ATR 72",
+    "source": "https://en.wikipedia.org/wiki/ATR72",
+    "notes": {
+      "wing": "High, straight wing, efficient at low speed. About 30% of the wing is composite.",
+      "structure": "High wing and T-tail keep propellers and tailplane clear; rear passenger door.",
+      "controls": "Conventional mechanical controls with glass cockpit on the -600.",
+      "engines": "Two Pratt & Whitney Canada PW127 turboprops with six-blade propellers."
+    }
+  },
+  "q400": {
+    "name": "De Havilland Canada Dash 8 Q400",
+    "source": "https://en.wikipedia.org/wiki/Dash_8",
+    "notes": {
+      "wing": "High wing of high aspect ratio.",
+      "structure": "Long fuselage, T-tail, main gear folding into the engine nacelles. Active noise and vibration suppression.",
+      "controls": "Conventional controls with powered rudder and elevators.",
+      "engines": "Two Pratt & Whitney Canada PW150A turboprops."
+    }
+  },
+  "crj": {
+    "name": "Bombardier CRJ900",
+    "source": "https://en.wikipedia.org/wiki/CRJ9",
+    "notes": {
+      "wing": "Swept wing with winglets.",
+      "structure": "Rear-mounted engines and T-tail keep the wing clean and the aircraft low to the ground.",
+      "controls": "Conventional controls; glass cockpit.",
+      "engines": "Two GE CF34-8C5 turbofans."
+    }
+  },
+  "a220": {
+    "name": "Airbus A220",
+    "source": "https://en.wikipedia.org/wiki/BCS3",
+    "notes": {
+      "wing": "Composite wing, aspect ratio about 11.",
+      "structure": "Aluminium-lithium fuselage, five abreast.",
+      "controls": "Fly-by-wire with side-sticks.",
+      "engines": "Two Pratt & Whitney PW1500G geared turbofans."
+    }
+  }
+}

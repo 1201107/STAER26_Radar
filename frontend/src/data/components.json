@@ -1,0 +1,542 @@
+{
+  "groups": [
+    "Inside",
+    "Layers",
+    "Propulsion",
+    "Antennas",
+    "Sensors",
+    "Systems",
+    "Airframe"
+  ],
+  "components": [
+    {
+      "id": "sys-hydraulic",
+      "group": "Layers",
+      "name": "Hydraulic system",
+      "summary": "Pumps driven by the engines and by electric motors pressurise fluid that moves the flight controls, landing gear and brakes. Several independent circuits mean that one failure does not lose control.",
+      "facts": [
+        [
+          "In the model",
+          "Each colour is one circuit, from its reservoir to the control surfaces and gear"
+        ],
+        [
+          "Routes",
+          "Schematic, not the real routing"
+        ]
+      ]
+    },
+    {
+      "id": "sys-fuel",
+      "group": "Layers",
+      "name": "Fuel system",
+      "summary": "Pumps in the tanks push fuel to the engines. A crossfeed lets any tank supply any engine, and another line supplies the APU.",
+      "facts": [
+        [
+          "Green",
+          "Engine feed and transfer"
+        ],
+        [
+          "Orange",
+          "APU supply"
+        ],
+        [
+          "Routes",
+          "Schematic, not the real routing"
+        ]
+      ]
+    },
+    {
+      "id": "sys-electric",
+      "group": "Layers",
+      "name": "Electrical system",
+      "summary": "Generators on the engines and on the APU feed distribution centres, which supply the avionics and cabin. Batteries are the last resort.",
+      "facts": [
+        [
+          "Yellow spheres",
+          "Generators"
+        ],
+        [
+          "Orange box",
+          "Battery"
+        ],
+        [
+          "Routes",
+          "Schematic, not the real routing"
+        ]
+      ]
+    },
+    {
+      "id": "sys-air",
+      "group": "Layers",
+      "name": "Air and ice protection",
+      "summary": "Air is conditioned in packs under the wing and ducted through the cabin. Most jets take it from the engines (bleed air), which also heats the wing leading edge.",
+      "facts": [
+        [
+          "Red",
+          "Bleed air ducts"
+        ],
+        [
+          "Blue",
+          "Conditioned cabin air"
+        ],
+        [
+          "Black leading edge",
+          "Rubber de-icing boots (turboprops)"
+        ],
+        [
+          "Routes",
+          "Schematic, not the real routing"
+        ]
+      ]
+    },
+    {
+      "id": "frames",
+      "group": "Inside",
+      "name": "Frames and stringers",
+      "summary": "The fuselage is a thin skin stiffened by ring frames around it and stringers along it. Together they carry the pressure and bending loads (semi-monocoque).",
+      "facts": [
+        [
+          "Frames",
+          "Hold the shape of the section and take concentrated loads"
+        ],
+        [
+          "Stringers",
+          "Stop the skin buckling and carry bending"
+        ],
+        [
+          "In the model",
+          "Spacing is wider than on the real aircraft, typically about 0.5 m"
+        ]
+      ]
+    },
+    {
+      "id": "bulkheads",
+      "group": "Inside",
+      "name": "Pressure bulkheads",
+      "summary": "Close both ends of the pressurised cabin. The rear one is usually a dome, which carries the pressure with little material.",
+      "facts": [
+        [
+          "Front",
+          "Behind the radome, ahead of the cockpit"
+        ],
+        [
+          "Rear",
+          "Ahead of the tail cone and APU"
+        ]
+      ]
+    },
+    {
+      "id": "spars",
+      "group": "Inside",
+      "name": "Wing spars and ribs",
+      "summary": "The spars are the main beams running out along the wing. Ribs keep the aerofoil shape and pass loads to the spars. Together with the skins they form the wing box.",
+      "facts": [
+        [
+          "Front and rear spar",
+          "Take bending and shear"
+        ],
+        [
+          "Closed box",
+          "Takes torsion and also holds the fuel"
+        ]
+      ]
+    },
+    {
+      "id": "tanks",
+      "group": "Inside",
+      "name": "Fuel tanks",
+      "summary": "Fuel is held inside the sealed wing box. Its weight in the wings reduces the bending at the wing root, so centre fuel is normally used first.",
+      "facts": [
+        [
+          "Fuel",
+          "Jet A-1 kerosene"
+        ]
+      ]
+    },
+    {
+      "id": "trimtank",
+      "group": "Inside",
+      "name": "Trim tank",
+      "summary": "A tank in the horizontal stabiliser. Moving fuel aft in cruise shifts the centre of gravity and reduces drag.",
+      "facts": []
+    },
+    {
+      "id": "cabin",
+      "group": "Inside",
+      "name": "Cabin",
+      "summary": "Passenger deck. The seat layout shown is a typical economy arrangement; each airline chooses its own.",
+      "facts": []
+    },
+    {
+      "id": "cargo",
+      "group": "Inside",
+      "name": "Cargo holds",
+      "summary": "Space for baggage and freight.",
+      "facts": []
+    },
+    {
+      "id": "cockpit",
+      "group": "Inside",
+      "name": "Flight deck",
+      "summary": "Two pilots, the instrument displays, flight controls and the avionics that manage the flight.",
+      "facts": [
+        [
+          "Crew",
+          "Captain and first officer"
+        ]
+      ]
+    },
+    {
+      "id": "engines",
+      "group": "Propulsion",
+      "name": "Engines",
+      "note": "engines",
+      "summary": "Provide thrust and also drive the generators and hydraulic pumps.",
+      "facts": []
+    },
+    {
+      "id": "apu",
+      "group": "Propulsion",
+      "name": "APU (auxiliary power unit)",
+      "summary": "A small gas turbine in the tail cone that supplies electricity and compressed air on the ground and can back up in flight.",
+      "facts": [
+        [
+          "Used for",
+          "Cabin air conditioning on the ground, main engine start, emergency electrical power"
+        ],
+        [
+          "Visible as",
+          "The exhaust at the end of the tail cone"
+        ]
+      ]
+    },
+    {
+      "id": "transponder",
+      "group": "Antennas",
+      "name": "Transponder / ADS-B",
+      "summary": "Answers air traffic control radar and broadcasts position, altitude and speed. This is the signal your dump1090 receiver decodes.",
+      "facts": [
+        [
+          "Receives",
+          "1030 MHz (interrogations)"
+        ],
+        [
+          "Transmits",
+          "1090 MHz (replies and ADS-B squitters)"
+        ],
+        [
+          "Position source",
+          "GPS / flight management system"
+        ],
+        [
+          "Location",
+          "Blade antennas on top and belly"
+        ]
+      ]
+    },
+    {
+      "id": "vhf",
+      "group": "Antennas",
+      "name": "VHF radio",
+      "summary": "Voice communication with air traffic control and the airline, plus VHF data link (ACARS).",
+      "facts": [
+        [
+          "Band",
+          "118 to 137 MHz"
+        ],
+        [
+          "Typical fit",
+          "Three systems, blades on top and belly"
+        ],
+        [
+          "Range",
+          "Line of sight, roughly 200 NM at cruise altitude"
+        ]
+      ]
+    },
+    {
+      "id": "gps",
+      "group": "Antennas",
+      "name": "GPS / GNSS",
+      "summary": "Satellite positioning for navigation and for the position sent by ADS-B.",
+      "facts": [
+        [
+          "Frequency",
+          "1575.42 MHz (L1)"
+        ],
+        [
+          "Typical fit",
+          "Two flat antennas on top of the fuselage"
+        ]
+      ]
+    },
+    {
+      "id": "satcom",
+      "group": "Antennas",
+      "name": "Satellite communications",
+      "summary": "Data, voice and often passenger internet beyond VHF range, for example over oceans. Optional equipment.",
+      "facts": [
+        [
+          "Bands",
+          "L band (about 1.5 to 1.6 GHz); Ku or Ka for broadband"
+        ],
+        [
+          "Visible as",
+          "A fairing on top of the rear fuselage"
+        ]
+      ]
+    },
+    {
+      "id": "radar",
+      "group": "Antennas",
+      "name": "Weather radar and glideslope",
+      "summary": "A moving flat antenna inside the nose radome detects rain and turbulence ahead. The radome also houses instrument landing antennas.",
+      "facts": [
+        [
+          "Radar band",
+          "X band, about 9.3 GHz"
+        ],
+        [
+          "Glideslope",
+          "329 to 335 MHz"
+        ],
+        [
+          "Radome",
+          "Composite, transparent to radio waves"
+        ]
+      ]
+    },
+    {
+      "id": "tcas",
+      "group": "Antennas",
+      "name": "TCAS (collision avoidance)",
+      "summary": "Interrogates the transponders of nearby aircraft and tells the crews to climb or descend if they are on a collision course.",
+      "facts": [
+        [
+          "Transmits",
+          "1030 MHz"
+        ],
+        [
+          "Receives",
+          "1090 MHz"
+        ],
+        [
+          "Location",
+          "Directional antennas on top and belly"
+        ]
+      ]
+    },
+    {
+      "id": "vor",
+      "group": "Antennas",
+      "name": "VOR / localizer",
+      "summary": "Receives ground beacons for en route navigation and the lateral guidance of an instrument landing.",
+      "facts": [
+        [
+          "Band",
+          "108 to 118 MHz"
+        ],
+        [
+          "Location",
+          "Usually at the top of the fin"
+        ]
+      ]
+    },
+    {
+      "id": "dme",
+      "group": "Antennas",
+      "name": "DME",
+      "summary": "Measures the distance to a ground station from the time a pulse takes to be answered.",
+      "facts": [
+        [
+          "Band",
+          "960 to 1215 MHz"
+        ],
+        [
+          "Location",
+          "Small blades under the fuselage"
+        ]
+      ]
+    },
+    {
+      "id": "radalt",
+      "group": "Antennas",
+      "name": "Radio altimeter",
+      "summary": "Measures the height above the ground during approach and landing.",
+      "facts": [
+        [
+          "Band",
+          "4.2 to 4.4 GHz"
+        ],
+        [
+          "Range",
+          "About 2,500 ft and below"
+        ],
+        [
+          "Location",
+          "Flat transmit and receive antennas under the fuselage"
+        ]
+      ]
+    },
+    {
+      "id": "elt",
+      "group": "Antennas",
+      "name": "Emergency locator transmitter",
+      "summary": "Sends a distress signal after an accident so that rescuers can find the aircraft.",
+      "facts": [
+        [
+          "Frequencies",
+          "406 MHz (satellite) and 121.5 MHz (homing)"
+        ],
+        [
+          "Location",
+          "Rear top of the fuselage"
+        ]
+      ]
+    },
+    {
+      "id": "pitot",
+      "group": "Sensors",
+      "name": "Pitot probes",
+      "summary": "Measure the total air pressure. Combined with static pressure it gives the airspeed.",
+      "facts": [
+        [
+          "Protection",
+          "Electrically heated against ice"
+        ],
+        [
+          "Typical fit",
+          "Three independent probes near the nose"
+        ]
+      ]
+    },
+    {
+      "id": "static",
+      "group": "Sensors",
+      "name": "Static ports",
+      "summary": "Small flush holes that measure the outside air pressure, used for altitude and vertical speed.",
+      "facts": [
+        [
+          "Location",
+          "Both sides of the fuselage, to cancel sideslip errors"
+        ]
+      ]
+    },
+    {
+      "id": "aoa",
+      "group": "Sensors",
+      "name": "Angle of attack vanes",
+      "summary": "Small vanes that align with the airflow and show the angle between wing and air, used for stall protection and warning.",
+      "facts": [
+        [
+          "Location",
+          "Sides of the forward fuselage"
+        ]
+      ]
+    },
+    {
+      "id": "recorders",
+      "group": "Systems",
+      "name": "Flight recorders (black boxes)",
+      "summary": "The flight data recorder and the cockpit voice recorder, built to survive a crash. They are orange, not black.",
+      "facts": [
+        [
+          "Location",
+          "Rear fuselage, the area that usually survives best"
+        ],
+        [
+          "Underwater beacon",
+          "37.5 kHz pinger"
+        ]
+      ]
+    },
+    {
+      "id": "gear",
+      "group": "Systems",
+      "name": "Landing gear",
+      "summary": "Nose gear for steering and main gear carrying most of the weight, with oleo shock struts and brakes on the main wheels.",
+      "facts": [
+        [
+          "Retraction",
+          "Hydraulic or electric, with a gravity backup"
+        ],
+        [
+          "Brakes",
+          "Multi-disc with anti-skid"
+        ]
+      ]
+    },
+    {
+      "id": "controls",
+      "group": "Systems",
+      "name": "Wing control surfaces",
+      "note": "controls",
+      "summary": "Ailerons roll the aircraft, flaps and slats add lift at low speed, spoilers reduce lift and brake.",
+      "facts": []
+    },
+    {
+      "id": "wing",
+      "group": "Airframe",
+      "name": "Wing",
+      "note": "wing",
+      "summary": "Produces the lift and holds most of the fuel.",
+      "facts": []
+    },
+    {
+      "id": "fuselage",
+      "group": "Airframe",
+      "name": "Fuselage",
+      "note": "structure",
+      "summary": "Pressurised cabin and cargo holds.",
+      "facts": [
+        [
+          "Cabin altitude",
+          "Kept at about 6,000 to 8,000 ft in cruise"
+        ]
+      ]
+    },
+    {
+      "id": "tail",
+      "group": "Airframe",
+      "name": "Tail",
+      "summary": "The fin and rudder control yaw; the horizontal stabiliser and elevators control pitch.",
+      "facts": []
+    }
+  ],
+  "overrides": [
+    {
+      "family": "787",
+      "component": {
+        "id": "sys-air",
+        "group": "Layers",
+        "name": "Air and ice protection",
+        "summary": "The 787 takes no bleed air from the engines: electric compressors feed the air conditioning packs and electric mats heat the wing leading edge.",
+        "facts": [
+          [
+            "Blue",
+            "Conditioned cabin air"
+          ],
+          [
+            "Yellow leading edge",
+            "Electric heater mats"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "atr",
+      "component": {
+        "id": "apu",
+        "group": "Propulsion",
+        "name": "Ground power (Hotel Mode)",
+        "summary": "The ATR 72 normally has no APU. The right engine runs with its propeller stopped by a brake to supply power and air on the ground.",
+        "facts": [
+          [
+            "Known as",
+            "Hotel Mode"
+          ]
+        ]
+      }
+    }
+  ]
+}

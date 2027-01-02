@@ -1,0 +1,242 @@
+{
+  "CFM56-5B": {
+    "lpc": 4,
+    "hpc": 9,
+    "hpt": 1,
+    "lpt": 4,
+    "checked": true
+  },
+  "CFM56-7B": {
+    "lpc": 3,
+    "hpc": 9,
+    "hpt": 1,
+    "lpt": 4,
+    "checked": true
+  },
+  "CFM LEAP-1A": {
+    "lpc": 3,
+    "hpc": 10,
+    "hpt": 2,
+    "lpt": 7,
+    "checked": true
+  },
+  "CFM LEAP-1B": {
+    "lpc": 3,
+    "hpc": 10,
+    "hpt": 2,
+    "lpt": 5,
+    "checked": false
+  },
+  "IAE V2500-A5": {
+    "lpc": 4,
+    "hpc": 10,
+    "hpt": 2,
+    "lpt": 5,
+    "checked": true
+  },
+  "Pratt & Whitney PW1100G": {
+    "lpc": 3,
+    "hpc": 8,
+    "hpt": 2,
+    "lpt": 3,
+    "checked": true,
+    "geared": true
+  },
+  "Pratt & Whitney PW1500G": {
+    "lpc": 3,
+    "hpc": 8,
+    "hpt": 2,
+    "lpt": 3,
+    "checked": false,
+    "geared": true
+  },
+  "Pratt & Whitney PW1900G": {
+    "lpc": 3,
+    "hpc": 8,
+    "hpt": 2,
+    "lpt": 3,
+    "checked": false,
+    "geared": true
+  },
+  "General Electric CF6-80C2": {
+    "lpc": 4,
+    "hpc": 14,
+    "hpt": 2,
+    "lpt": 5,
+    "checked": true
+  },
+  "General Electric CF6-80E1": {
+    "lpc": 4,
+    "hpc": 14,
+    "hpt": 2,
+    "lpt": 5,
+    "checked": false
+  },
+  "Pratt & Whitney PW4000-94": {
+    "lpc": 4,
+    "hpc": 11,
+    "hpt": 2,
+    "lpt": 4,
+    "checked": false
+  },
+  "Pratt & Whitney PW4000-100": {
+    "lpc": 5,
+    "hpc": 11,
+    "hpt": 2,
+    "lpt": 5,
+    "checked": false
+  },
+  "Pratt & Whitney PW4000-112": {
+    "lpc": 6,
+    "hpc": 11,
+    "hpt": 2,
+    "lpt": 7,
+    "checked": false
+  },
+  "Pratt & Whitney PW2000": {
+    "lpc": 4,
+    "hpc": 12,
+    "hpt": 2,
+    "lpt": 5,
+    "checked": true
+  },
+  "General Electric GEnx-1B": {
+    "lpc": 4,
+    "hpc": 10,
+    "hpt": 2,
+    "lpt": 7,
+    "checked": false
+  },
+  "General Electric GEnx-2B": {
+    "lpc": 3,
+    "hpc": 10,
+    "hpt": 2,
+    "lpt": 6,
+    "checked": false
+  },
+  "General Electric GE90-94B": {
+    "lpc": 3,
+    "hpc": 10,
+    "hpt": 2,
+    "lpt": 6,
+    "checked": true
+  },
+  "General Electric GE90-115B": {
+    "lpc": 4,
+    "hpc": 9,
+    "hpt": 2,
+    "lpt": 6,
+    "checked": true
+  },
+  "General Electric CF34-10E": {
+    "lpc": 3,
+    "hpc": 9,
+    "hpt": 1,
+    "lpt": 4,
+    "checked": false
+  },
+  "General Electric CF34-8C": {
+    "lpc": 0,
+    "hpc": 10,
+    "hpt": 2,
+    "lpt": 4,
+    "checked": false
+  },
+  "Engine Alliance GP7200": {
+    "lpc": 5,
+    "hpc": 9,
+    "hpt": 2,
+    "lpt": 6,
+    "checked": true
+  },
+  "Rolls-Royce Trent 700": {
+    "lpc": 0,
+    "ipc": 8,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 4,
+    "checked": true
+  },
+  "Rolls-Royce Trent 7000": {
+    "lpc": 0,
+    "ipc": 8,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 6,
+    "checked": true
+  },
+  "Rolls-Royce Trent XWB": {
+    "lpc": 0,
+    "ipc": 8,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 2,
+    "lpt": 6,
+    "checked": true
+  },
+  "Rolls-Royce Trent 900": {
+    "lpc": 0,
+    "ipc": 8,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 5,
+    "checked": true
+  },
+  "Rolls-Royce Trent 1000": {
+    "lpc": 0,
+    "ipc": 8,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 6,
+    "checked": true
+  },
+  "Rolls-Royce Trent 800": {
+    "lpc": 0,
+    "ipc": 8,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 5,
+    "checked": true
+  },
+  "Rolls-Royce RB211-524G/H": {
+    "lpc": 0,
+    "ipc": 7,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 3,
+    "checked": false
+  },
+  "Rolls-Royce RB211-535E4": {
+    "lpc": 0,
+    "ipc": 6,
+    "hpc": 6,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 3,
+    "checked": false
+  },
+  "Pratt & Whitney Canada PW127": {
+    "turboprop": true,
+    "lpc": 1,
+    "hpc": 1,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 2,
+    "checked": false
+  },
+  "Pratt & Whitney Canada PW150A": {
+    "turboprop": true,
+    "lpc": 3,
+    "hpc": 1,
+    "hpt": 1,
+    "ipt": 1,
+    "lpt": 2,
+    "checked": false
+  }
+}

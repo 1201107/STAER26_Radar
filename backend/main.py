@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from services import (
     DumpData, ADSBdb, ImageData, AircraftHistory, ExternalADSB,
-    Enricher
+    Enricher, Airports
 )
 from api.routes import router
 
@@ -25,6 +25,7 @@ async def lifespan(app: FastAPI):
     app.state.adsb = adsb
     app.state.image_data = image_data
     app.state.history = history
+    app.state.airports = Airports()
     app.state.external = ExternalADSB()
     enricher = Enricher()
     app.state.enricher = enricher

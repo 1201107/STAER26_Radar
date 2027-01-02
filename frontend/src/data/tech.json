@@ -1,0 +1,705 @@
+{
+  "747": {
+    "abreast": 10,
+    "centreTank": true,
+    "trimTank": true,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Four redundant systems.",
+        "checked": true
+      },
+      {
+        "label": "Electrical",
+        "text": "One generator on each of the four engines.",
+        "checked": false
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy with a partial upper deck.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium alloy multi-spar wing box.",
+        "checked": false
+      },
+      {
+        "label": "Tail",
+        "text": "Aluminium structure with some composite surfaces.",
+        "checked": false
+      }
+    ]
+  },
+  "757": {
+    "abreast": 6,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Three systems: one per engine and one with electric pumps.",
+        "checked": true
+      },
+      {
+        "label": "Emergency power",
+        "text": "Ram air turbine for the essential controls.",
+        "checked": true
+      },
+      {
+        "label": "Spoilers",
+        "text": "Basic fly-by-wire.",
+        "checked": true
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Wing",
+        "text": "Aluminium with carbon-fibre surfaces.",
+        "checked": true
+      },
+      {
+        "label": "Fairings",
+        "text": "Kevlar fairings and access panels.",
+        "checked": true
+      },
+      {
+        "label": "Interior",
+        "text": "Honeycomb sandwich panels and bins.",
+        "checked": true
+      }
+    ]
+  },
+  "767": {
+    "abreast": 7,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Three independent systems.",
+        "checked": false
+      },
+      {
+        "label": "Commonality",
+        "text": "Auxiliary power, electrical and hydraulic parts shared with the 757.",
+        "checked": true
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Wing",
+        "text": "Aluminium with carbon-fibre surfaces.",
+        "checked": true
+      },
+      {
+        "label": "Fairings",
+        "text": "Kevlar fairings and access panels.",
+        "checked": true
+      }
+    ]
+  },
+  "777": {
+    "abreast": 10,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Three redundant systems; one is enough for landing.",
+        "checked": true
+      },
+      {
+        "label": "Emergency power",
+        "text": "Ram air turbine.",
+        "checked": true
+      },
+      {
+        "label": "Flight controls",
+        "text": "Digital fly-by-wire with yokes and a mechanical backup.",
+        "checked": true
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium alloy wing box.",
+        "checked": false
+      },
+      {
+        "label": "Composites",
+        "text": "About 9% of structure weight: cabin floor, rudder and stabilisers.",
+        "checked": true
+      }
+    ]
+  },
+  "787": {
+    "abreast": 9,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Architecture",
+        "text": "Bleedless: electric compressors replace engine bleed air; 1.45 MW of generators.",
+        "checked": true
+      },
+      {
+        "label": "Hydraulics",
+        "text": "Four of the six hydraulic pumps are electric.",
+        "checked": true
+      },
+      {
+        "label": "Pressurisation",
+        "text": "Cabin altitude of 6,000 ft.",
+        "checked": true
+      },
+      {
+        "label": "Ice protection",
+        "text": "Electric heater mats on the wing slats.",
+        "checked": true
+      }
+    ],
+    "materials": [
+      {
+        "label": "By weight",
+        "text": "50% composite, 20% aluminium, 15% titanium, 10% steel, 5% other.",
+        "checked": true
+      },
+      {
+        "label": "By volume",
+        "text": "About 80% composite.",
+        "checked": true
+      },
+      {
+        "label": "Fuselage",
+        "text": "One-piece composite barrel sections.",
+        "checked": false
+      },
+      {
+        "label": "Wing and tail",
+        "text": "Carbon-fibre composite.",
+        "checked": false
+      }
+    ]
+  },
+  "a320": {
+    "abreast": 6,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Three independent systems (green, blue, yellow) at 3,000 psi, with a power transfer unit between green and yellow.",
+        "checked": false
+      },
+      {
+        "label": "Electrical",
+        "text": "One 90 kVA generator on each engine plus one on the APU; batteries as last resort.",
+        "checked": false
+      },
+      {
+        "label": "Emergency power",
+        "text": "Ram air turbine that pressurises the blue hydraulic system.",
+        "checked": false
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      },
+      {
+        "label": "Ice protection",
+        "text": "Hot bleed air on the outer leading edge slats; engine inlets also heated.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy frames, stringers and skin.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium alloy wing box with composite control surfaces.",
+        "checked": false
+      },
+      {
+        "label": "Tail",
+        "text": "Almost entirely composite.",
+        "checked": true
+      }
+    ]
+  },
+  "737ng": {
+    "abreast": 6,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Two main systems (A and B) and a standby system, at 3,000 psi.",
+        "checked": false
+      },
+      {
+        "label": "Electrical",
+        "text": "One generator on each engine and one on the APU.",
+        "checked": false
+      },
+      {
+        "label": "Emergency power",
+        "text": "No ram air turbine: batteries, and the flight controls can be flown manually.",
+        "checked": false
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      },
+      {
+        "label": "Ice protection",
+        "text": "Hot bleed air on the inner leading edge slats and engine inlets.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy semi-monocoque.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium alloy two-spar wing box.",
+        "checked": false
+      },
+      {
+        "label": "Tail",
+        "text": "Aluminium structure with composite surfaces.",
+        "checked": false
+      }
+    ]
+  },
+  "737max": {
+    "abreast": 6,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Two main systems (A and B) and a standby system, at 3,000 psi.",
+        "checked": false
+      },
+      {
+        "label": "Electrical",
+        "text": "One generator on each engine and one on the APU.",
+        "checked": false
+      },
+      {
+        "label": "Spoilers",
+        "text": "Fly-by-wire spoilers; the other controls are conventional.",
+        "checked": true
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Engine parts",
+        "text": "Composite fan blades and inlet; aluminium laminar-flow inlet lip.",
+        "checked": true
+      },
+      {
+        "label": "Fuselage",
+        "text": "Skins thickened in some places compared with the 737NG.",
+        "checked": true
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium alloy two-spar wing box.",
+        "checked": false
+      }
+    ]
+  },
+  "a330": {
+    "abreast": 8,
+    "centreTank": true,
+    "trimTank": true,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Three independent systems (green, blue, yellow) at 3,000 psi.",
+        "checked": false
+      },
+      {
+        "label": "Electrical",
+        "text": "One generator on each engine plus one on the APU.",
+        "checked": false
+      },
+      {
+        "label": "Emergency power",
+        "text": "Ram air turbine.",
+        "checked": false
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium alloy wing box.",
+        "checked": false
+      },
+      {
+        "label": "Composite parts",
+        "text": "Fin, tailplane and control surfaces, about 10% of structure weight.",
+        "checked": true
+      }
+    ]
+  },
+  "a350": {
+    "abreast": 9,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Two systems at 5,000 psi, backed up by electrically powered actuators (2H/2E).",
+        "checked": false
+      },
+      {
+        "label": "Electrical",
+        "text": "Two 100 kVA variable-frequency generators on each engine.",
+        "checked": false
+      },
+      {
+        "label": "Emergency power",
+        "text": "50 kVA ram air turbine in the lower fuselage.",
+        "checked": true
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      },
+      {
+        "label": "APU",
+        "text": "Honeywell HGT1700, 1,300 kW.",
+        "checked": true
+      }
+    ],
+    "materials": [
+      {
+        "label": "By weight",
+        "text": "53% composite, 19% aluminium and Al-Li, 14% titanium, 6% steel, 8% other.",
+        "checked": true
+      },
+      {
+        "label": "Composite areas",
+        "text": "Mainly carbon fibre in the tail, wing and fuselage.",
+        "checked": true
+      }
+    ]
+  },
+  "a380": {
+    "abreast": 10,
+    "centreTank": true,
+    "trimTank": true,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Two systems at 350 bar (5,000 psi), eight engine pumps, titanium lines.",
+        "checked": true
+      },
+      {
+        "label": "Electrical",
+        "text": "Four 150 kVA variable-frequency generators and aluminium power cables.",
+        "checked": true
+      },
+      {
+        "label": "Pressurisation",
+        "text": "Cabin kept at the equivalent of 5,000 ft up to 39,000 ft.",
+        "checked": true
+      },
+      {
+        "label": "Emergency power",
+        "text": "Ram air turbine.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Mostly aluminium alloy, with GLARE in the upper part.",
+        "checked": true
+      },
+      {
+        "label": "Wing",
+        "text": "Carbon-fibre centre wing box; laser-welded aluminium alloys elsewhere.",
+        "checked": true
+      },
+      {
+        "label": "Composites",
+        "text": "More than 20% of the airframe.",
+        "checked": true
+      }
+    ]
+  },
+  "ejet": {
+    "abreast": 4,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Three systems at 3,000 psi.",
+        "checked": false
+      },
+      {
+        "label": "Suppliers",
+        "text": "Hamilton Sundstrand APU and electrical system; Parker fuel system.",
+        "checked": true
+      },
+      {
+        "label": "Emergency power",
+        "text": "Ram air turbine.",
+        "checked": false
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy, double-bubble section.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium wing box with composite control surfaces.",
+        "checked": false
+      }
+    ]
+  },
+  "e2": {
+    "abreast": 4,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Flight controls",
+        "text": "Full fly-by-wire.",
+        "checked": false
+      },
+      {
+        "label": "Hydraulics",
+        "text": "Three systems.",
+        "checked": false
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy, double-bubble section.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "New aluminium wing with composite control surfaces.",
+        "checked": false
+      }
+    ]
+  },
+  "atr": {
+    "abreast": 4,
+    "centreTank": false,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Two systems pressurised by electric pumps, for gear, flaps, spoilers, brakes and steering.",
+        "checked": false
+      },
+      {
+        "label": "Ice protection",
+        "text": "Inflatable rubber boots on the leading edges; electric heating on propellers and windows.",
+        "checked": false
+      },
+      {
+        "label": "Ground power",
+        "text": "Hotel Mode: the right engine runs with the propeller braked.",
+        "checked": true
+      },
+      {
+        "label": "Flight controls",
+        "text": "Mechanical cables.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Wing",
+        "text": "Carbon fibre makes up about 30% of its weight.",
+        "checked": true
+      },
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy.",
+        "checked": false
+      }
+    ]
+  },
+  "q400": {
+    "abreast": 4,
+    "centreTank": false,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Ice protection",
+        "text": "Inflatable rubber boots on the leading edges.",
+        "checked": false
+      },
+      {
+        "label": "Noise",
+        "text": "Active noise and vibration suppression.",
+        "checked": true
+      }
+    ],
+    "materials": [
+      {
+        "label": "Skins",
+        "text": "Chemically milled components.",
+        "checked": true
+      },
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy.",
+        "checked": false
+      }
+    ]
+  },
+  "crj": {
+    "abreast": 4,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Hydraulics",
+        "text": "Three independent systems.",
+        "checked": false
+      },
+      {
+        "label": "Emergency power",
+        "text": "Air-driven generator that drops into the airflow.",
+        "checked": false
+      },
+      {
+        "label": "APU",
+        "text": "Honeywell RE220.",
+        "checked": true
+      },
+      {
+        "label": "Air system",
+        "text": "Engine bleed air feeds cabin pressurisation, air conditioning and wing anti-ice.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium alloy.",
+        "checked": false
+      },
+      {
+        "label": "Wing",
+        "text": "Aluminium wing box.",
+        "checked": false
+      }
+    ]
+  },
+  "a220": {
+    "abreast": 5,
+    "centreTank": true,
+    "trimTank": false,
+    "systems": [
+      {
+        "label": "Flight controls",
+        "text": "Fly-by-wire with side-stick controllers.",
+        "checked": true
+      },
+      {
+        "label": "Suppliers",
+        "text": "Parker: flight controls, fuel and hydraulics. Liebherr: air system.",
+        "checked": true
+      },
+      {
+        "label": "Hydraulics",
+        "text": "Three independent systems.",
+        "checked": false
+      }
+    ],
+    "materials": [
+      {
+        "label": "Fuselage",
+        "text": "Aluminium-lithium, with a composite rear section.",
+        "checked": true
+      },
+      {
+        "label": "Wing and tail",
+        "text": "Composite, as are the engine nacelles.",
+        "checked": true
+      },
+      {
+        "label": "Share",
+        "text": "About 46% composite and 24% aluminium-lithium.",
+        "checked": true
+      }
+    ]
+  }
+}

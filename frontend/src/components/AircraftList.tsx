@@ -1,3 +1,4 @@
+import { emergency } from "../services/emergency";
 import type { Aircraft } from "../types/aircraft";
 
 interface Props {
@@ -18,7 +19,7 @@ export default function AircraftList({
           key={plane.hex}
           className={`aircraft-item ${
             selectedHex === plane.hex ? "selected" : ""
-          }`}
+          } ${emergency(plane) ? "emergency" : ""}`}
           onClick={() => onSelect(plane.hex)}
         >
           <div>
@@ -26,6 +27,10 @@ export default function AircraftList({
             <span>
               {plane.hex.toUpperCase()} ·{" "}
               {{ local: "Local", adsblol: "adsb.lol", both: "Local + adsb.lol" }[plane.source]}
+              {emergency(plane) && <em className="squawk"> · {plane.squawk}</em>}
+              {(plane.lat == null || plane.lon == null) && (
+                <em className="no-position"> · no position</em>
+              )}
             </span>
           </div>
 

@@ -16,6 +16,7 @@ router = APIRouter()
 
 HEX_PATTERN = r"^~?[0-9a-fA-F]{6}$"
 CALLSIGN_PATTERN = r"^[A-Za-z0-9]{2,8}$"
+AIRPORT_PATTERN = r"^[A-Za-z0-9-]{3,8}$"
 
 
 @router.get("/")
@@ -100,6 +101,8 @@ async def aircraft_websocket(websocket: WebSocket):
                 }
                 snapshot["external_error"] = (
                     external.last_error if pin else None)
+                snapshot["external_status"] = (
+                    external.status() if pin else None)
                 await websocket.send_json(snapshot)
                 last_sent = state
             await asyncio.wait({receiver}, timeout=0.25)
@@ -157,6 +160,31 @@ def flight_details(
             detail="Flight route unavailable"
         )
     return route
+
+
+# AIRPORTS
+def find_airport(request, code):
+    airport = request.app.state.airports.get(code)
+    if not airport:
+        raise HTTPException(status_code=404, detail="Airport not found")
+    return airport
+
+
+@router.get("/airports/{code}")
+def airport_details(
+    request: Request,
+    code: str = PathParam(pattern=AIRPORT_PATTERN)
+):
+    return find_airport(request, code)
+
+
+@router.get("/airports/{code}/weather")
+def airport_weather(
+    request: Request,
+    code: str = PathParam(pattern=AIRPORT_PATTERN)
+):
+    airport = find_airport(request, code)
+    return request.app.state.airports.weather(airport["icao"])
 
 
 # AIRCRAFT IMAGE

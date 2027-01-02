@@ -6,6 +6,7 @@ from .aircraft_history import AircraftHistory
 from .external_adsb import ExternalADSB, read_center
 from .merge import merge_aircraft
 from .enricher import Enricher
+from .airports import Airports
 
 __all__ = [
     "ApiService","DumpData","ADSBdb","ImageData",

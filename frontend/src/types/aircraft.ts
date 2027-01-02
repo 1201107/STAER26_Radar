@@ -46,6 +46,7 @@ export interface AircraftSnapshot {
   last_updated: string | null;
   last_error: string | null;
   external_error: string | null;
+  external_status: ExternalStatus | null;
 }
 
 export interface AircraftMetadata {
@@ -88,4 +89,11 @@ export interface FlightRoute {
 
   origin?: Airport;
   destination?: Airport;
+}
+
+export interface ExternalStatus {
+  error: string | null;
+  retry_in: number | null; // seconds
+  requests: number; // since the server started
+  interval: number; // seconds
 }

@@ -1,0 +1,78 @@
+{
+  "phenomena": {
+    "DZ": "drizzle",
+    "RA": "rain",
+    "SN": "snow",
+    "SG": "snow grains",
+    "IC": "ice crystals",
+    "PL": "ice pellets",
+    "GR": "hail",
+    "GS": "small hail",
+    "UP": "unknown precipitation",
+    "BR": "mist",
+    "FG": "fog",
+    "FU": "smoke",
+    "VA": "volcanic ash",
+    "DU": "dust",
+    "SA": "sand",
+    "HZ": "haze",
+    "PO": "dust whirls",
+    "SQ": "squalls",
+    "FC": "funnel cloud",
+    "SS": "sandstorm",
+    "DS": "duststorm"
+  },
+  "descriptors": {
+    "MI": "shallow",
+    "PR": "partial",
+    "BC": "patches of",
+    "DR": "low drifting",
+    "BL": "blowing",
+    "SH": "showers of",
+    "TS": "thunderstorm with",
+    "FZ": "freezing"
+  },
+  "tafClouds": {
+    "FEW": "few clouds",
+    "SCT": "scattered clouds",
+    "BKN": "broken clouds",
+    "OVC": "overcast"
+  },
+  "cloudCover": {
+    "FEW": "Few clouds",
+    "SCT": "Scattered clouds",
+    "BKN": "Broken clouds",
+    "OVC": "Overcast",
+    "OVX": "Sky obscured",
+    "CLR": "Clear sky",
+    "CAVOK": "Ceiling and visibility OK"
+  },
+  "flightCategories": {
+    "VFR": "VFR (good visual conditions)",
+    "MVFR": "MVFR (marginal visual conditions)",
+    "IFR": "IFR (instrument conditions)",
+    "LIFR": "LIFR (very low cloud or visibility)"
+  },
+  "runwaySurfaces": [
+    {
+      "pattern": "^(ASP|BIT)",
+      "name": "Asphalt"
+    },
+    {
+      "pattern": "^(CON|PEM)",
+      "name": "Concrete"
+    },
+    {
+      "pattern": "^(GRS|GRASS|TURF)",
+      "name": "Grass"
+    },
+    {
+      "pattern": "^(GRV|GVL|GRAVEL)",
+      "name": "Gravel"
+    },
+    {
+      "pattern": "^WATER",
+      "name": "Water"
+    }
+  ]
+}

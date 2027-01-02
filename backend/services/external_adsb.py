@@ -36,7 +36,7 @@ def number(value):
 
 class ExternalADSB:
     def __init__(self, interval=None, api_key=None):
-        self.interval = float(interval or os.getenv("ADSBLOL_INTERVAL") or 10)
+        self.interval = float(interval or os.getenv("ADSBLOL_INTERVAL") or 40)
         self.api_key = api_key or os.getenv("ADSBLOL_API_KEY")
         self.enabled = os.getenv("ADSBLOL_ENABLED", "true").lower() != "false"
         self.cache = []          # requests made: (when, lat, lon)
@@ -46,7 +46,19 @@ class ExternalADSB:
         self.blocked_until = 0
         self.last_request = 0
         self.last_error = None
+        self.requests = 0        # requests made since the server started
+        self.limited = 0         # "limit reached" answers in a row
         self._lock = threading.Lock()
+
+    def status(self):
+        """What the map shows next to the pin."""
+        wait = self.blocked_until - time.monotonic()
+        return {
+            "error": self.last_error,
+            "retry_in": math.ceil(wait) if self.last_error and wait > 0 else None,
+            "requests": self.requests,
+            "interval": self.interval,
+        }
 
     def _is_cached(self, lat, lon):
         now = time.monotonic()
@@ -100,6 +112,7 @@ class ExternalADSB:
 
     def _fetch(self, lat, lon):
         self.last_request = time.monotonic()
+        self.requests += 1
         try:
             response = requests.get(
                 f"https://api.adsb.lol/v2/point/{lat:.4f}/{lon:.4f}/{MAX_RADIUS_NM}",
@@ -108,7 +121,10 @@ class ExternalADSB:
             )
             if response.status_code == 429:
                 wait = response.headers.get("Retry-After", "")
-                wait = int(wait) if wait.isdigit() else 600
+                # Without a hint, wait longer each time: 10 min up to 1 hour
+                wait = (int(wait) if wait.isdigit()
+                        else min(600 * 2 ** self.limited, 3600))
+                self.limited += 1
                 self.blocked_until = time.monotonic() + wait
                 self.last_error = "adsb.lol request limit reached"
                 return None
@@ -121,6 +137,7 @@ class ExternalADSB:
             return None
 
         self.last_error = None
+        self.limited = 0
         now = time.monotonic()
         self.cache = [e for e in self.cache if now - e[0] < self.keep][-20:]
         self.cache.append((now, lat, lon))
