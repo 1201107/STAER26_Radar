@@ -46,7 +46,8 @@ def figures(code):
     def add(label, key, easa_key, text):
         value = easa.get(easa_key) or perf.get(key)
         if value:
-            rows.append((label, text.format(value) + (" (EASA)" if easa.get(easa_key) else "")))
+            mark = " (EASA)" if easa.get(easa_key) else " \\*" if key in spec["unverified"] else ""
+            rows.append((label, text.format(value) + mark))
 
     add("Altitude máxima", "ceiling", "ceiling", "{} ft")
     add("Velocidade máxima", "maxMach", "mmo", "Mach {}")
@@ -69,8 +70,6 @@ def build():
         "## Grau de confirmação dos dados", "",
         "- `*` indica um valor que não foi confirmado numa fonte.",
         "- `(EASA)` indica um limite retirado da ficha de certificação da EASA.",
-        "- Carga paga e distâncias de descolagem e aterragem, e os restantes valores de "
-        "`performance.json`, **não têm marca de confirmação**: trata-os como indicativos.",
         f"- Sistemas e materiais: {sum(not i['checked'] for i in items)} de {len(items)} "
         "entradas vêm de conhecimento geral, sem confirmação.",
         f"- Andares dos motores: {sum(not s['checked'] for s in stages.values())} de {len(stages)} "

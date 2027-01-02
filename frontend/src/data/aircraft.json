@@ -106,14 +106,7 @@
       "fuselageHeightRatio": 1
     },
     "unverified": [
-      "length",
-      "wingspan",
-      "height",
-      "wingArea",
-      "mtow",
-      "seats",
-      "range",
-      "firstFlight"
+      "wingArea"
     ]
   },
   "A21N": {
@@ -141,14 +134,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "wingspan",
-      "height",
-      "mtow",
-      "seats",
-      "range",
-      "firstFlight"
-    ]
+    "unverified": []
   },
   "B737": {
     "code": "B737",
@@ -177,7 +163,8 @@
     },
     "unverified": [
       "height",
-      "cruise"
+      "cruise",
+      "landing"
     ]
   },
   "B738": {
@@ -207,7 +194,8 @@
     },
     "unverified": [
       "height",
-      "cruise"
+      "cruise",
+      "landing"
     ]
   },
   "B739": {
@@ -237,7 +225,8 @@
     },
     "unverified": [
       "height",
-      "cruise"
+      "cruise",
+      "landing"
     ]
   },
   "B38M": {
@@ -246,7 +235,7 @@
     "family": "737max",
     "length": 39.47,
     "wingspan": 35.92,
-    "height": 12.45,
+    "height": 12.3,
     "wingArea": 127,
     "fuselageWidth": 3.76,
     "mtow": 82.6,
@@ -265,10 +254,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "wingArea",
-      "cruise"
-    ]
+    "unverified": []
   },
   "B39M": {
     "code": "B39M",
@@ -276,7 +262,7 @@
     "family": "737max",
     "length": 42.16,
     "wingspan": 35.92,
-    "height": 12.45,
+    "height": 12.3,
     "wingArea": 127,
     "fuselageWidth": 3.76,
     "mtow": 88.3,
@@ -295,12 +281,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "wingspan",
-      "height",
-      "wingArea",
-      "cruise"
-    ]
+    "unverified": []
   },
   "A332": {
     "code": "A332",
@@ -368,7 +349,7 @@
     "mtow": 251,
     "seats": "287 typical",
     "cruise": "Mach 0.82",
-    "range": 13610,
+    "range": 13334,
     "firstFlight": "2017",
     "shape": {
       "sweep": 30,
@@ -382,11 +363,7 @@
       "fuselageHeightRatio": 1
     },
     "unverified": [
-      "length",
-      "wingspan",
-      "height",
       "wingArea",
-      "mtow",
       "cruise"
     ]
   },
@@ -398,7 +375,7 @@
     "wingspan": 64.75,
     "height": 17.05,
     "wingArea": 442,
-    "fuselageWidth": 5.97,
+    "fuselageWidth": 5.96,
     "mtow": 283,
     "seats": "325 typical, 440 max",
     "cruise": "Mach 0.85",
@@ -415,9 +392,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "height"
-    ]
+    "unverified": []
   },
   "A35K": {
     "code": "A35K",
@@ -427,7 +402,7 @@
     "wingspan": 64.75,
     "height": 17.08,
     "wingArea": 464.3,
-    "fuselageWidth": 5.97,
+    "fuselageWidth": 5.96,
     "mtow": 322,
     "seats": "369 typical, 480 max",
     "cruise": "Mach 0.85",
@@ -444,9 +419,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "height"
-    ]
+    "unverified": []
   },
   "A388": {
     "code": "A388",
@@ -503,10 +476,8 @@
       "fuselageHeightRatio": 1
     },
     "unverified": [
-      "wingspan",
       "height",
-      "wingArea",
-      "fuselageWidth"
+      "wingArea"
     ]
   },
   "B789": {
@@ -564,10 +535,7 @@
       "fuselageHeightRatio": 1
     },
     "unverified": [
-      "wingspan",
-      "height",
-      "wingArea",
-      "fuselageWidth"
+      "wingArea"
     ]
   },
   "B772": {
@@ -595,9 +563,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "height"
-    ]
+    "unverified": []
   },
   "B77W": {
     "code": "B77W",
@@ -624,9 +590,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "height"
-    ]
+    "unverified": []
   },
   "B744": {
     "code": "B744",
@@ -653,9 +617,7 @@
       "hump": true,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "fuselageWidth"
-    ]
+    "unverified": []
   },
   "B748": {
     "code": "B748",
@@ -711,9 +673,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "fuselageWidth"
-    ]
+    "unverified": []
   },
   "B763": {
     "code": "B763",
@@ -740,10 +700,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "fuselageWidth",
-      "cruise"
-    ]
+    "unverified": []
   },
   "E190": {
     "code": "E190",
@@ -770,9 +727,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "fuselageWidth"
-    ]
+    "unverified": []
   },
   "E195": {
     "code": "E195",
@@ -799,9 +754,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "fuselageWidth"
-    ]
+    "unverified": []
   },
   "E290": {
     "code": "E290",
@@ -828,9 +781,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "fuselageWidth"
-    ]
+    "unverified": []
   },
   "E295": {
     "code": "E295",
@@ -858,7 +809,6 @@
       "fuselageHeightRatio": 1
     },
     "unverified": [
-      "fuselageWidth",
       "wingArea"
     ]
   },
@@ -888,8 +838,7 @@
       "fuselageHeightRatio": 1
     },
     "unverified": [
-      "fuselageWidth",
-      "cruise"
+      "fuselageWidth"
     ]
   },
   "DH8D": {
@@ -917,9 +866,7 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": [
-      "firstFlight"
-    ]
+    "unverified": []
   },
   "CRJ9": {
     "code": "CRJ9",
@@ -973,7 +920,9 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": []
+    "unverified": [
+      "range"
+    ]
   },
   "BCS3": {
     "code": "BCS3",
@@ -1000,6 +949,8 @@
       "hump": false,
       "fuselageHeightRatio": 1
     },
-    "unverified": []
+    "unverified": [
+      "range"
+    ]
   }
 }
