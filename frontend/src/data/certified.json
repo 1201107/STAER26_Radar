@@ -1,0 +1,185 @@
+{
+  "A319": {
+    "source": "https://www.easa.europa.eu/en/downloads/16507/en",
+    "ceiling": 39100,
+    "fuel": "23,859 L (wing and centre tanks, ceo)",
+    "seats": 160,
+    "mmo": 0.82
+  },
+  "A321": {
+    "source": "https://www.easa.europa.eu/en/downloads/16507/en",
+    "ceiling": 39100,
+    "fuel": "23,700 L (three tanks, ceo)",
+    "seats": 230,
+    "mmo": 0.82
+  },
+  "A21N": {
+    "source": "https://www.easa.europa.eu/en/downloads/16507/en",
+    "ceiling": 39100,
+    "fuel": "23,580 L (three tanks)",
+    "seats": 244,
+    "mmo": 0.82
+  },
+  "A320": {
+    "source": "https://www.easa.europa.eu/en/downloads/16507/en",
+    "ceiling": 39100,
+    "fuel": "23,859 L (wing and centre tanks, ceo)",
+    "seats": 195,
+    "mmo": 0.82
+  },
+  "A20N": {
+    "source": "https://www.easa.europa.eu/en/downloads/16507/en",
+    "ceiling": 39100,
+    "fuel": "23,725 L (up to 30,001 L with extra tanks)",
+    "seats": 195,
+    "mmo": 0.82
+  },
+  "B737": {
+    "source": "https://www.easa.europa.eu/en/downloads/7297/en",
+    "ceiling": 41000,
+    "fuel": "26,024 L",
+    "seats": 149
+  },
+  "B738": {
+    "source": "https://www.easa.europa.eu/en/downloads/7297/en",
+    "ceiling": 41000,
+    "fuel": "26,024 L",
+    "seats": 189
+  },
+  "B739": {
+    "source": "https://www.easa.europa.eu/en/downloads/7297/en",
+    "ceiling": 41000,
+    "seats": 220
+  },
+  "B38M": {
+    "source": "https://www.easa.europa.eu/en/downloads/7297/en",
+    "ceiling": 41000,
+    "fuel": "25,817 L",
+    "seats": 189
+  },
+  "B39M": {
+    "source": "https://www.easa.europa.eu/en/downloads/7297/en",
+    "ceiling": 41000,
+    "fuel": "25,817 L",
+    "seats": 220
+  },
+  "A332": {
+    "source": "https://www.easa.europa.eu/sites/default/files/dfu/A330%20EASA%20TCDS%20A.004%20-%20Issue%2056.pdf",
+    "ceiling": 41450,
+    "fuel": "139,090 L",
+    "seats": 406
+  },
+  "A333": {
+    "source": "https://www.easa.europa.eu/sites/default/files/dfu/A330%20EASA%20TCDS%20A.004%20-%20Issue%2056.pdf",
+    "ceiling": 41450,
+    "fuel": "139,090 L"
+  },
+  "A339": {
+    "source": "https://www.easa.europa.eu/sites/default/files/dfu/A330%20EASA%20TCDS%20A.004%20-%20Issue%2056.pdf",
+    "ceiling": 41450,
+    "fuel": "139,090 L",
+    "seats": 440
+  },
+  "A359": {
+    "source": "https://www.easa.europa.eu/en/downloads/17736/en",
+    "ceiling": 43100,
+    "fuel": "140,795 L",
+    "seats": 440
+  },
+  "A35K": {
+    "source": "https://www.easa.europa.eu/en/downloads/17736/en",
+    "ceiling": 41450,
+    "fuel": "158,791 L",
+    "seats": 480
+  },
+  "A388": {
+    "source": "https://www.easa.europa.eu/en/downloads/7309/en",
+    "fuel": "324,339 L",
+    "seats": 868
+  },
+  "B788": {
+    "source": "https://www.easa.europa.eu/en/downloads/7302/en",
+    "ceiling": 43100,
+    "fuel": "126,200 L",
+    "seats": 381,
+    "mmo": 0.9
+  },
+  "B789": {
+    "source": "https://www.easa.europa.eu/en/downloads/7302/en",
+    "ceiling": 43100,
+    "fuel": "126,350 L",
+    "seats": 420,
+    "mmo": 0.9
+  },
+  "B78X": {
+    "source": "https://www.easa.europa.eu/en/downloads/7302/en",
+    "ceiling": 41100,
+    "fuel": "126,350 L",
+    "seats": 440,
+    "mmo": 0.9
+  },
+  "B77W": {
+    "source": "https://www.easa.europa.eu/en/downloads/7521/en",
+    "ceiling": 43100,
+    "seats": 550
+  },
+  "B744": {
+    "source": "https://www.easa.europa.eu/en/downloads/7250/en",
+    "ceiling": 45100,
+    "seats": 660,
+    "mmo": 0.92
+  },
+  "B748": {
+    "source": "https://www.easa.europa.eu/en/downloads/7250/en",
+    "ceiling": 43100,
+    "seats": 605,
+    "mmo": 0.9
+  },
+  "B752": {
+    "source": "https://www.easa.europa.eu/en/downloads/7246/en",
+    "ceiling": 42000
+  },
+  "B763": {
+    "source": "https://www.easa.europa.eu/en/downloads/7454/en",
+    "ceiling": 43100,
+    "seats": 351
+  },
+  "E190": {
+    "source": "https://www.easa.europa.eu/en/downloads/7382/en",
+    "ceiling": 41000,
+    "seats": 114
+  },
+  "E195": {
+    "source": "https://www.easa.europa.eu/en/downloads/7382/en",
+    "ceiling": 41000,
+    "seats": 124
+  },
+  "E290": {
+    "source": "https://www.easa.europa.eu/en/downloads/7382/en",
+    "ceiling": 41000,
+    "seats": 114
+  },
+  "E295": {
+    "source": "https://www.easa.europa.eu/en/downloads/7382/en",
+    "ceiling": 41000,
+    "seats": 146
+  },
+  "BCS1": {
+    "source": "https://www.easa.europa.eu/en/downloads/20964/en",
+    "ceiling": 41000,
+    "seats": 127,
+    "mmo": 0.82
+  },
+  "BCS3": {
+    "source": "https://www.easa.europa.eu/en/downloads/20964/en",
+    "ceiling": 41000,
+    "seats": 149,
+    "mmo": 0.82
+  },
+  "DH8D": {
+    "source": "https://www.easa.europa.eu/en/downloads/7257/en",
+    "ceiling": 25000,
+    "fuel": "6,526 L",
+    "seats": 90
+  }
+}

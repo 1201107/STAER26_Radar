@@ -4,6 +4,8 @@ import type {
   AircraftMetadata,
   FlightRoute,
 } from "../types/aircraft";
+import { isRouteDoubtful } from "../services/geo";
+import { airportLink } from "../services/airports";
 
 interface Props {
   aircraft: Aircraft | null;
@@ -31,9 +33,11 @@ function DataValue({
 function AirportCard({
   title,
   airport,
+  aircraftType,
 }: {
   title: string;
   airport: FlightRoute["origin"];
+  aircraftType?: string;
 }) {
   const airportCode = airport?.iata_code ?? airport?.icao_code ?? "N/A";
 
@@ -71,6 +75,16 @@ function AirportCard({
             <span>ICAO</span>
             <strong>{airport.icao_code ?? "N/A"}</strong>
           </div>
+
+          {(airport.icao_code || airport.iata_code) && (
+            <a
+              className="airport-link"
+              href={airportLink(airport.icao_code ?? airport.iata_code!, aircraftType)}
+              target="_blank"
+            >
+              Airport page ↗
+            </a>
+          )}
         </>
       ) : (
         <p className="muted">Airport information unavailable.</p>
@@ -172,6 +186,20 @@ export default function AircraftDetails({
 
         {metadata && (
           <>
+            {metadata.icao_type && (
+              <a
+                className="sheet-link"
+                href={`/aircraft.html?${new URLSearchParams({
+                  type: metadata.icao_type,
+                  hex: aircraft.hex,
+                })}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Technical sheet &amp; 3D model ↗
+              </a>
+            )}
+
             {(metadata.url_photo_thumbnail || metadata.url_photo) && (
               <img
                 className="aircraft-photo"
@@ -240,10 +268,18 @@ export default function AircraftDetails({
               />
             </div>
 
+            {isRouteDoubtful(aircraft, flight) && (
+              <p className="route-warning">
+                This route may be wrong: the aircraft is far from the path
+                between these airports. Routes are matched by callsign only.
+              </p>
+            )}
+
             <div className="route-airports">
               <AirportCard
                 title="ORIGIN"
                 airport={flight.origin}
+                aircraftType={metadata?.icao_type}
               />
 
               <div className="route-connector">
@@ -255,6 +291,7 @@ export default function AircraftDetails({
               <AirportCard
                 title="DESTINATION"
                 airport={flight.destination}
+                aircraftType={metadata?.icao_type}
               />
             </div>
           </>

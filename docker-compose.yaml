@@ -7,6 +7,12 @@ services:
     container_name: aircraft-backend
     ports:
       - "8000:8000"
+    environment:
+      ADSBLOL_API_KEY: ${ADSBLOL_API_KEY:-}
+      ADSBLOL_INTERVAL: ${ADSBLOL_INTERVAL:-40}
+      ADSBLOL_ENABLED: ${ADSBLOL_ENABLED:-true}
+      ADSBDB_INTERVAL: ${ADSBDB_INTERVAL:-0.5}
+      DUMP1090_URL: ${DUMP1090_URL:-https://ads-b.jcboliveira.xyz/dump1090/data}
     volumes:
       - ./backend/data:/app/data
     restart: unless-stopped
@@ -17,9 +23,7 @@ services:
       dockerfile: Dockerfile
     container_name: aircraft-frontend
     ports:
-      - "5173:5173"
-    environment:
-      VITE_API_PROXY_TARGET: http://backend:8000
+      - "5173:80"
     depends_on:
       - backend
     restart: unless-stopped

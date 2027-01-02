@@ -1,5 +1,6 @@
 
 from .api_service import ApiService
+import os
 import threading
 import time
 from datetime import datetime, timezone
@@ -20,7 +21,10 @@ class DumpData:
         "seen_pos"
     ]
     def __init__(self, refresh_interval=5):
-        self.api_lookup = ApiService("https://ads-b.jcboliveira.xyz/dump1090/data")
+        self.api_lookup = ApiService(os.getenv(
+            "DUMP1090_URL",
+            "https://ads-b.jcboliveira.xyz/dump1090/data"
+        ))
         self.refresh_interval = refresh_interval
         self.aircraft = []
         self.last_updated = None

@@ -1,0 +1,61 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.diagram {
+  width: 100%;
+  max-height: 600px;
+  border: 1px solid #263449;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.diagram text {
+  fill: #e2e8f0;
+  font-size: 16px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.diagram text.active {
+  fill: #22c55e;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.list th {
+  width: auto;
+}
+
+.list th,
+.list td {
+  padding-right: 8px;
+  vertical-align: top;
+}
+
+section {
+  overflow-x: auto;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+  background: #0f172a;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.airport-map {
+  height: 460px;
+  border-radius: 8px;
+}

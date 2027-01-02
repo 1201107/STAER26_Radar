@@ -1,9 +1,15 @@
 
-import { useEffect, useState } from "react";
+import EmergencyBanner from "./components/EmergencyBanner";
+import { emergency } from "./services/emergency";
+import { useHiddenFor } from "./services/useHiddenFor";
+import { useEffect, useRef, useState } from "react";
 
 import AircraftMap from "./components/AircraftMap";
 import AircraftList from "./components/AircraftList";
 import AircraftDetails from "./components/AircraftDetails";
+import AircraftFilters from "./components/AircraftFilters";
+import { NO_FILTERS, applyFilters } from "./services/filters";
+import { openLiveFeed } from "./services/liveFeed";
 
 import type {
   Aircraft,
@@ -11,6 +17,8 @@ import type {
   AircraftPosition,
   AircraftSnapshot,
   FlightRoute,
+  Pin,
+  ExternalStatus,
 } from "./types/aircraft";
 
 import {
@@ -33,25 +41,53 @@ export default function App() {
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [history, setHistory] = useState<Record<string, AircraftPosition[]>>({});
 
-  // Connect to the live aircraft WebSocket.
+  const [externalStatus, setExternalStatus] = useState<ExternalStatus | null>(null);
+  const connection = useRef<ReturnType<typeof connectAircraft> | null>(null);
+  const [pin, setPin] = useState<Pin | null>(null);
+
+  // A tab left in the background for a while stops using adsb.lol requests
+  const paused = useHiddenFor(5 * 60_000);
+
   useEffect(() => {
-    const socket = connectAircraft(
+    connection.current?.setPin(paused ? null : pin);
+  }, [pin, paused]);
+
+  useEffect(() => {
+    const live = connectAircraft(
       (snapshot: AircraftSnapshot) => {
         setAircraft(snapshot.aircraft);
         setLastUpdated(snapshot.last_updated);
         setHistory(snapshot.history ?? {});
+        setExternalStatus(snapshot.external_status);
       },
       setConnected
     );
 
-    return () => socket.close();
+    connection.current = live;
+
+    return live.close;
   }, []);
 
-  // Find the selected aircraft in the latest live data.
+  const feed = useRef<BroadcastChannel | null>(null);
+  useEffect(() => {
+    feed.current = openLiveFeed();
+    return () => feed.current?.close();
+  }, []);
+  useEffect(() => {
+    feed.current?.postMessage(aircraft);
+  }, [aircraft]);
+
+  const [filters, setFilters] = useState(NO_FILTERS);
+  // Filters never hide an aircraft in an emergency
+  const matching = new Set(applyFilters(aircraft, filters));
+  const visible = aircraft.filter((plane) => matching.has(plane) || emergency(plane));
+  const withoutPosition = aircraft.filter(
+    (plane) => plane.lat == null || plane.lon == null
+  ).length;
+
   const selectedAircraft =
     aircraft.find((plane) => plane.hex === selectedHex) ?? null;
 
-  // Retrieve additional information only when the selection changes.
   useEffect(() => {
     if (!selectedAircraft) {
       setMetadata(null);
@@ -61,7 +97,6 @@ export default function App() {
       return;
     }
 
-    // Store the aircraft after the null check.
     const aircraftToLoad = selectedAircraft;
     const controller = new AbortController();
 
@@ -124,11 +159,23 @@ export default function App() {
         <aside className="sidebar">
           <div className="panel-heading">
             <h2>Aircraft</h2>
-            <span>{aircraft.length} detected</span>
+            <span>
+              {visible.length !== aircraft.length && `${visible.length} shown of `}
+              {aircraft.length} detected ·{" "}
+              {aircraft.filter((plane) => plane.source !== "adsblol").length} local ·{" "}
+              {aircraft.filter((plane) => plane.source === "both").length} in both
+              {withoutPosition > 0 && ` · ${withoutPosition} without position`}
+            </span>
           </div>
 
-          <AircraftList
+          <AircraftFilters
             aircraft={aircraft}
+            filters={filters}
+            onChange={setFilters}
+          />
+
+          <AircraftList
+            aircraft={visible}
             selectedHex={selectedHex}
             onSelect={setSelectedHex}
           />
@@ -144,12 +191,17 @@ export default function App() {
             </span>
           </div>
 
+          <EmergencyBanner aircraft={aircraft} onSelect={setSelectedHex} />
+
           <AircraftMap
-            aircraft={aircraft}
+            aircraft={visible}
             history={history}
             selectedHex={selectedHex}
             onSelect={setSelectedHex}
             flightRoute={flight}
+            pin={pin}
+            externalStatus={externalStatus}
+            onPinChange={setPin}
           />
         </section>
 

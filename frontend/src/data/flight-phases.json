@@ -1,0 +1,82 @@
+{
+  "parked": {
+    "label": "Parked",
+    "pose": {
+      "flap": 0,
+      "slat": 0,
+      "spoiler": 0,
+      "gear": 0
+    },
+    "text": "Gear down, wing clean."
+  },
+  "takeoff": {
+    "label": "Take-off",
+    "pose": {
+      "flap": 0.4,
+      "slat": 0.8,
+      "spoiler": 0,
+      "gear": 0
+    },
+    "text": "Flaps and slats partly out for more lift at low speed."
+  },
+  "climb": {
+    "label": "Climb",
+    "pose": {
+      "flap": 0.15,
+      "slat": 0.3,
+      "spoiler": 0,
+      "gear": 1
+    },
+    "text": "Gear up, flaps and slats coming in as speed builds."
+  },
+  "cruise": {
+    "label": "Cruise",
+    "pose": {
+      "flap": 0,
+      "slat": 0,
+      "spoiler": 0,
+      "gear": 1
+    },
+    "text": "Everything retracted to keep drag low."
+  },
+  "approach": {
+    "label": "Approach",
+    "pose": {
+      "flap": 0.6,
+      "slat": 0.9,
+      "spoiler": 0,
+      "gear": 1
+    },
+    "text": "Flaps and slats out to fly slower."
+  },
+  "landing": {
+    "label": "Landing",
+    "pose": {
+      "flap": 1,
+      "slat": 1,
+      "spoiler": 0,
+      "gear": 0
+    },
+    "text": "Gear down and full flaps."
+  },
+  "touchdown": {
+    "label": "Touchdown",
+    "pose": {
+      "flap": 1,
+      "slat": 1,
+      "spoiler": 1,
+      "gear": 0
+    },
+    "text": "Spoilers up to put the weight on the wheels and brake."
+  },
+  "controls": {
+    "label": "Control check",
+    "pose": {
+      "flap": 0,
+      "slat": 0,
+      "spoiler": 0,
+      "gear": 0
+    },
+    "text": "Ailerons move opposite to each other (roll), elevators together (pitch), rudder sideways (yaw)."
+  }
+}
